@@ -338,12 +338,15 @@ const SCENES=[
  {name:'櫻花鳥居',img:'sc-sakura',w:30,x:[.04,.96],y:[0.8,0.94],cars:[[0.36,0.92],[0.66,0.88],[0.5,0.82]],crop:[.03,.03,.94,.94],tone:'brightness(.95)'},
  {name:'大阪路牌彎道',img:'sc-road',w:26,x:[.04,.96],y:[0.74,0.81],cars:[[0.36,0.80],[0.66,0.78],[0.5,0.75]],crop:[.03,.03,.94,.94],tone:'brightness(.95)'}
 ];
-let sc=SCENES[0];
+// 照片裡已經有車、有人，或罩著盒蓋的場景：只能看圖和加入購物籃，不開放擺放
+const VIEW=new Set(['sc-show-blue', 'sc-show-black', 'sc-show-brown', 'sc-t012', 'sc-t013', 'sc-t018a', 'sc-t018b', 'sc-t018c', 'sc-t026a', 'sc-t026b', 'sc-t043', 'sc-t081a', 'sc-t081b', 'sc-t113', 'sc-t011', 'sc-t015', 'sc-t021', 'sc-t029', 'sc-t030', 'sc-t049', 'sc-t050', 'sc-t054', 'sc-t067', 'sc-t098', 'sc-t103', 'sc-t115', 'sc-t133', 'sc-t134', 'sc-t135', 'sc-t141', 'sc-t104', 'sc-t116', 'sc-t122', 'sc-t123', 'sc-advan', 'sc-spoon', 'sc-wall', 'sc-sakura']);
+const locked=v=>VIEW.has(v.img),OPEN=SCENES.find(v=>!locked(v));
+let sc=OPEN;
 const clamp=(v,[a,b])=>Math.min(b,Math.max(a,v));
 let items=[],pan=0,soundOn=true,audio,step=0,cat=0,drops=0;
 // 每個場景各自記住擺法
 let rooms={};
-const save=()=>{rooms[sc.img]=items.map(({id,x,y,flip,s,a})=>({id,x,y,flip,s,a}));try{localStorage.setItem('ps-home',JSON.stringify({sc:sc.img,rooms}))}catch(e){}};
+const save=()=>{if(!locked(sc))rooms[sc.img]=items.map(({id,x,y,flip,s,a})=>({id,x,y,flip,s,a}));try{localStorage.setItem('ps-home',JSON.stringify({sc:sc.img,rooms}))}catch(e){}};
 function tone(f,len=.15,type='triangle',vol=.08,to=f*1.5){
   if(!soundOn)return;
   try{
@@ -372,6 +375,7 @@ function add(id,x,y,{fall,flip,s:size=1,a=1}={}){
   el.innerHTML=`<div class="contact"></div><div class="body"><img class="cast" alt=""><img class="real" alt=""></div>`;
   const [cast,real]=el.querySelectorAll('img');
   img.onload=()=>{
+    if(!items.includes(it))return; // 圖片還沒載完就換場景或收掉了
     it.w=isCar?car(id)[2]:fig(id)[3]*img.width/img.height;cast.src=real.src=img.src;stage.append(el);place(it);
     if(fall)setTimeout(()=>{fx('dust',it.x,it.y);tone(170,.14,'sine',.16,70);buzz(18);el.classList.remove('fall')},380);
   };
@@ -437,25 +441,29 @@ function remove(it){if(sel===it)select(null);clearTimeout(it.timer);it.el.remove
 function update(){
   [...$('tabs').children].forEach((t,i)=>t.className=i===step?'on':'');
   $('light2').textContent=app.classList.contains('night')?'白天':'夜晚';
-  $('tip').hidden=items.length>2;
+  $('tip').textContent=locked(sc)?'這張照片只能看，要擺放請換場景':'想放哪就放哪，按住可以拖';
+  $('tip').hidden=!locked(sc)&&items.length>2;
   $('cats').replaceChildren(...(step===2?PEOPLE:step===3?PROPS:[]).map(c=>{
     const b=document.createElement('button');b.textContent=CATS[c];b.className=c===(step===2?cat:pcat)?'on':'';b.onclick=()=>{step===2?cat=c:pcat=c;update();$('bag').scrollTo(0,0)};return b;
   }));
   const person=f=>card({img:src(f[0]),text:money(f[2]),on:count(f[0]),badge:count(f[0])||'',tap:()=>drop(f[0])});
   let list;
-  if(step===0)list=SCENES.map(v=>card({img:`img/th/${v.img}.jpg`,text:v.name,cls:'scene',on:v===sc,tap:()=>setScene(v)}));
+  if(step===0)list=[...SCENES].sort((a,b)=>locked(a)-locked(b)).map(v=>card({img:`img/th/${v.img}.jpg`,text:v.name+(locked(v)?'（只能看）':''),cls:'scene',on:v===sc,tap:()=>setScene(v)}));
   if(step===1)list=[card({text:'✦ 展示模式',cls:'wide show',tap:()=>openShow(CARS[0][0])}),...CARS.map(c=>card({img:src(c[0]),text:c[1],cls:'wide',on:count(c[0]),badge:count(c[0])||'',tap:()=>addCar(c[0])}))];
   if(step===2)list=FIGS.filter(f=>f[4]===cat&&!HIDE.includes(f[0])).map(person);
   if(step===3)list=(pcat===5?[...FIGS.filter(f=>f[4]===5),...EXTRA.map(fig).filter(Boolean)]:FIGS.filter(f=>f[4]===pcat)).map(person);
   if(step===4)list=['白天','夜晚'].map((t,i)=>card({text:(i?'🌙 ':'☀️ ')+t,cls:'big',on:app.classList.contains('night')===!!i,tap:()=>{app.classList.toggle('night',!!i);tone(330,.2,'sine');update()}}));
+  if(locked(sc)&&step>0&&step<4)list=[card({text:'換場景',cls:'wide show',tap:()=>{step=0;update();$('bag').scrollTo(0,0)}})];
   const x=$('bag').scrollLeft;$('bag').replaceChildren(...list);$('bag').scrollLeft=x;
   save();
 }
 function drop(id){
+  if(locked(sc))return update();
   const k=drops++%7,x=[.58,.66,.54,.62,.7,.5,.74][k]-pan/stage.offsetWidth;
   add(id,clamp(x,sc.x),isProp(id)?[.76,.73,.79][k%3]:sc.y[1]-(k%2)*.02,{fall:true});
 }
 function addCar(id){
+  if(locked(sc))return update();
   const n=items.filter(i=>car(i.id)).length,[x,y]=sc.cars[n%3];
   const it=add(id,clamp(x+Math.floor(n/3)*.05,sc.x),y);setPan(0);
   setTimeout(()=>{it.el.animate([{translate:'-90vw 0'},{translate:'0 0'}],{duration:1100,easing:'cubic-bezier(.15,.7,.2,1)'});tone(120,.9,'sawtooth',.04,260);update()},60);
@@ -466,7 +474,7 @@ function setScene(next){
   sc=next;
   $('bg').style.backgroundImage=$('blur').style.backgroundImage=`url(img/${sc.img}.jpg)`;
   stage.style.setProperty('--tone',sc.tone);stage.classList.toggle('fit',sc.img.startsWith('sc-'));setView(1,0,0);
-  if(moving)(rooms[sc.img]||[]).filter(i=>fig(i.id)||car(i.id)).forEach(i=>add(i.id,i.x,i.y,{flip:!SPIN[i.id]&&i.flip,s:i.s,a:i.a}));
+  if(moving&&!locked(sc))(rooms[sc.img]||[]).filter(i=>fig(i.id)||car(i.id)).forEach(i=>add(i.id,i.x,i.y,{flip:!SPIN[i.id]&&i.flip,s:i.s,a:i.a}));
   setPan(0);tone(520,.15);update();
 }
 ['pointerup','pointercancel'].forEach(t=>addEventListener(t,()=>setTimeout(()=>app.classList.remove('holding'))));
@@ -653,11 +661,11 @@ let saved=null;try{saved=JSON.parse(localStorage.getItem('ps-home'))}catch(e){}
 rooms=(saved&&saved.rooms)||{};
 if(saved&&saved.items)rooms[saved.sc]=saved.items; // 舊版存法
 sc=null;
-setScene(SCENES.find(v=>v.img===(saved&&saved.sc))||SCENES[0]);
+setScene(SCENES.find(v=>v.img===(saved&&saved.sc))||OPEN);
 update();
 // 從人偶頁按「放進場景」過來
 const want=new URLSearchParams(location.search).get('add');
-if(want&&fig(want)){$('intro').hidden=true;drop(want);history.replaceState(null,'','play.html?v=19')}
+if(want&&fig(want)){$('intro').hidden=true;if(locked(sc))setScene(OPEN);drop(want);history.replaceState(null,'','play.html?v=20')}
 // iPhone 會忽略 viewport 的縮放限制，雙指和連點要另外擋
 const vv=window.visualViewport,zoomed=()=>!!vv&&vv.scale>1.02;
 ['gesturestart','gesturechange','dblclick'].forEach(t=>document.addEventListener(t,e=>{if(!zoomed())e.preventDefault()},{passive:false}));
@@ -666,7 +674,7 @@ document.addEventListener('touchmove',e=>{if(e.touches.length>1&&!zoomed())e.pre
 const unzoom=$('unzoom');
 function fitUnzoom(){const z=zoomed();document.documentElement.classList.toggle('pz',z);unzoom.hidden=!z;if(z)Object.assign(unzoom.style,{left:vv.offsetLeft+vv.width/2+'px',top:vv.offsetTop+vv.height*.42+'px',scale:String(1/vv.scale)})}
 if(vv){vv.addEventListener('resize',fitUnzoom);vv.addEventListener('scroll',fitUnzoom)}
-unzoom.onclick=()=>{save();try{sessionStorage.setItem('skipIntro','1')}catch(e){}location.replace(location.pathname+'?v=19&r='+Date.now())};
+unzoom.onclick=()=>{save();try{sessionStorage.setItem('skipIntro','1')}catch(e){}location.replace(location.pathname+'?v=20&r='+Date.now())};
 try{if(sessionStorage.getItem('skipIntro')){sessionStorage.removeItem('skipIntro');intro.hidden=true}}catch(e){}
 </script>
 </body>
