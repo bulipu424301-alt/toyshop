@@ -119,7 +119,7 @@ dialog h2{font-size:26px;margin-bottom:12px}
 </head>
 <body>
 <div id="app">
-  <header><a href="index.html">‹ 回首頁</a><a href="play.html?v=18">去佈置台 ›</a></header>
+  <header><a href="index.html">‹ 回首頁</a><a href="play.html?v=19">去佈置台 ›</a></header>
   <div class="title"><h1>CUSTOM GARAGE</h1><p>改裝台，換輪框、掛車牌</p></div>
   <div id="stage">
     <div id="word"></div>
@@ -156,7 +156,7 @@ dialog h2{font-size:26px;margin-bottom:12px}
   <button id="shut2">知道了</button></dialog>
 <dialog id="photo"><h2 id="pname"></h2><img id="pimg" alt="整片車牌實拍"><p class="note" id="pnote"></p><button id="shut3">關閉</button></dialog>
 <dialog id="list"><h2>我的清單</h2><div id="lines"></div>
-  <p class="note">清單只存在你這支手機或電腦裡，不會自動放進蝦皮購物車。按「看商品」到蝦皮後，再選清單上的款式和尺寸。價格以蝦皮頁面為準。畫面是示意圖，換輪框要自己拆裝黏合，買之前請先量原車輪子的尺寸，挑最接近的買回去試裝。車牌一個選項是一整片。</p>
+  <p class="note">清單只存在你這支手機或電腦裡，不會自動放進蝦皮購物車。按「看商品」到蝦皮後，再選清單上的款式和尺寸。價格以蝦皮頁面為準。畫面是示意圖。換輪框要自己拆裝黏合，買之前請先量原車輪子的尺寸，挑最接近的買回去試裝。車牌一個選項是一整片。</p>
   <button id="copy">複製清單，貼給賣家確認</button>
   <button id="shut">繼續挑</button></dialog>
 <script src="data.js"></script>
@@ -321,10 +321,12 @@ addEventListener('pointermove',e=>{
 ['pointerup','pointercancel'].forEach(t=>addEventListener(t,()=>from=null));
 // 購物清單：輪框依款式和尺寸分開算，台灣味車牌不管掛哪一號都是同一片
 let cart=[];
-try{cart=(JSON.parse(localStorage.getItem('ps-cart'))||[]).filter(i=>i.t==='rim'?valid(i.id):i.id==='TW'||plate(i.id))}catch(e){}
+try{cart=(JSON.parse(localStorage.getItem('ps-cart'))||[]).filter(i=>i.t==='scene'||i.t==='fig'?!!i.name:i.t==='rim'?valid(i.id):i.id==='TW'||plate(i.id))}catch(e){}
 const keep=()=>{try{localStorage.setItem('ps-cart',JSON.stringify(cart))}catch(e){};count()};
 const count=()=>{const n=cart.reduce((a,i)=>a+i.q,0);$('done').textContent=n?`我的清單（${n}）`:'我的清單'};
 const info=i=>{
+  // 佈置台加進來的場景和人偶，名稱和圖片跟著清單存
+  if(i.t==='scene'||i.t==='fig')return {pic:`<img src="${i.pic}" alt="" style="object-fit:contain">`,name:i.name,sub:i.price?`單價 $${i.price}`:i.t==='scene'?'場景，價格看蝦皮':'價格看蝦皮',url:i.url};
   if(i.t==='rim'){
     const k=i.id[0]==='K';
     return {pic:`<img src="img/rim/${i.id}.webp?r=5" alt="">`,name:k?`KICAR ${kicar(i.id)[1]}`:`德芙輪框 ${tag(i.id)}`,sub:k?`含胎直徑 ${ksize(i.id)}mm`:COLORS[i.id.slice(1,3)][0],url:itemURL(k?'TT140':'TT100')||SHOPURL};
@@ -336,7 +338,7 @@ function list(){
   $('lines').innerHTML=cart.length?cart.map((i,n)=>{
     const x=info(i),size=i.t==='rim'&&i.id[0]!=='K'?`<select data-n="${n}" aria-label="尺寸">${DEFU.map(d=>`<option value="${d}"${d===i.size?' selected':''}>${d}mm</option>`).join('')}</select>`:'';
     return `<div class="line">${x.pic}<div><b>${x.name}</b>${x.sub}<span class="qty">${size}<button data-n="${n}" data-d="-1" aria-label="少一個">−</button><i>${i.q}</i><button data-n="${n}" data-d="1" aria-label="多一個">＋</button></span></div><a href="${x.url}" target="_blank" rel="noopener">${x.url===SHOPURL?'逛賣場':'看商品'}</a></div>`;
-  }).join(''):'<p class="note">清單是空的。挑好輪框或車牌後，按「加入清單」。</p>';
+  }).join(''):'<p class="note">清單是空的。在改裝台挑輪框和車牌，或到佈置台擺好場景後加入。</p>';
   $('copy').hidden=!cart.length;
 }
 $('lines').onclick=e=>{const b=e.target.closest('button[data-d]');if(!b)return;const i=cart[b.dataset.n];i.q+=+b.dataset.d;if(i.q<1)cart.splice(b.dataset.n,1);keep();list()};
