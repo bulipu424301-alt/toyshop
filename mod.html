@@ -217,7 +217,7 @@ function draw(anim){
   if(!rear()&&S.rim)for(const [x,y,r] of f.w){
     const d=document.createElement('div');d.className='wh'+(anim==='rim'?' spin':'');
     d.style.cssText=`left:${x*100}%;top:${y*100}%;width:${r*200}%`;
-    d.innerHTML=`<img src="img/rim/${S.rim}.webp" alt="">`;
+    d.innerHTML=`<img src="img/rim/${S.rim}.webp?r=2" alt="">`;
     const g=S.rim[0]==='K'&&kicar(S.rim)[2];if(g){d.style.setProperty('--g',g);d.classList.add('glow')}
     rig.append(d);
   }
@@ -251,7 +251,7 @@ function chips(){
   let list=[];
   if(tab==='car')list=CARS.map(c=>btn('car',`<img src="img/spin/${c[0]}-2.webp" alt="">${c[1]}`,S.car===c[0],()=>pick('car',c[0])));
   if(tab==='rim'){
-    const rim=(c,label)=>btn('rim',`<img src="img/rim/${c}.webp" alt="" loading="lazy">${label}`,S.rim===c,()=>pick('rim',c));
+    const rim=(c,label)=>btn('rim',`<img src="img/rim/${c}.webp?r=2" alt="" loading="lazy">${label}`,S.rim===c,()=>pick('rim',c));
     list=[btn('rim','<img src="img/spin/'+S.car+'-2.webp" alt="" style="object-fit:contain">原廠',!S.rim,()=>pick('rim',null)),
       ...(ser==='K'?KICAR.map(([c,n])=>rim(c,KSHORT[c])):Object.keys(SERIES[ser]).sort().filter(d=>valid(ser+color+d)).map(d=>rim(ser+color+d,tag(ser+color+d))))];
   }
@@ -273,7 +273,7 @@ $('done').onclick=()=>{
   const line=(pic,name,sub,url)=>`<div class="line">${pic}<div><b>${name}</b>${sub}</div>${url?`<a href="${url}" target="_blank" rel="noopener">${url===SHOPURL?'逛賣場':'看商品'}</a>`:''}</div>`;
   $('lines').innerHTML=
     line(`<img src="img/spin/${S.car}-2.webp" alt="">`,carName(),'展示用車款','')+
-    (S.rim?line(`<img src="img/rim/${S.rim}.webp" alt="">`,S.rim[0]==='K'?'KICAR 動態輪框':`德芙輪轂 ${tag(S.rim)}`,`${S.rim[0]==='K'?kicar(S.rim)[1]:COLORS[S.rim.slice(1,3)][0]}，${sizeText(S.rim)}`,itemURL(S.rim[0]==='K'?'TT140':'TT100')||SHOPURL):line('<span style="width:52px"></span>','輪框','還沒挑',''))+
+    (S.rim?line(`<img src="img/rim/${S.rim}.webp?r=2" alt="">`,S.rim[0]==='K'?'KICAR 動態輪框':`德芙輪轂 ${tag(S.rim)}`,`${S.rim[0]==='K'?kicar(S.rim)[1]:COLORS[S.rim.slice(1,3)][0]}，${sizeText(S.rim)}`,itemURL(S.rim[0]==='K'?'TT140':'TT100')||SHOPURL):line('<span style="width:52px"></span>','輪框','還沒挑',''))+
     (S.plate!=null?line('<span style="width:52px"></span>',PLATES[S.plate][0],`1:64 金屬車牌 $${PLATES[S.plate][1]}`,itemURL('TT085')||SHOPURL):line('<span style="width:52px"></span>','車牌','還沒挑',''));
   $('list').showModal();
 };
