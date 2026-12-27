@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>玩具收好｜改裝台</title>
+<link rel="stylesheet" href="font.css">
+<style>
+:root{--or:#f57c14;--txt:#f4f5f6;--dim:#9a9ea7}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;background:#07080a;color:var(--txt);overflow:hidden}
+button{background:none;border:0;color:inherit;cursor:pointer}
+a{color:inherit;text-decoration:none}
+#app{display:flex;flex-direction:column;height:100%;height:100dvh;max-width:560px;margin:auto;touch-action:manipulation}
+header{display:flex;justify-content:space-between;align-items:center;padding:max(10px,env(safe-area-inset-top)) 16px 0;font-size:13px;letter-spacing:.14em}
+header a{padding:8px 0}
+.title{padding:2px 18px 0}
+.title h1{font-size:clamp(30px,9.4vw,46px);line-height:1.05;margin:0}
+.title p{font-size:12px;color:var(--dim);letter-spacing:.3em;margin-top:4px}
+#stage{flex:1;position:relative;min-height:0;overflow:hidden;display:flex;align-items:center;justify-content:center;
+  background:radial-gradient(70% 34% at 50% 66%,rgba(245,124,20,.20),transparent 70%),radial-gradient(90% 60% at 50% 20%,#1b1e24,#07080a 75%)}
+#stage:after{content:"";position:absolute;left:8%;right:8%;top:66%;height:1px;background:linear-gradient(90deg,transparent,rgba(245,124,20,.8),transparent)}
+#word{position:absolute;top:8%;left:0;right:0;text-align:center;font:900 italic clamp(44px,15vw,86px)/1 "Barlow Semi Condensed",sans-serif;color:transparent;-webkit-text-stroke:1px rgba(255,255,255,.11);white-space:nowrap}
+#cam{position:relative;width:92%;transition:transform .8s cubic-bezier(.7,0,.2,1);z-index:1}
+#rig{position:relative;width:100%}
+#rig>img{display:block;width:100%}
+#rig.in{animation:drive .75s cubic-bezier(.2,.8,.2,1)}
+@keyframes drive{from{transform:translateX(70%);opacity:0}}
+.wh{position:absolute;aspect-ratio:1;border-radius:50%;transform:translate(-50%,-50%)}
+.wh img{width:100%;display:block;filter:drop-shadow(0 0 2px #000)}
+.wh.spin img{animation:spin .7s cubic-bezier(.2,.7,.2,1)}
+@keyframes spin{from{transform:rotate(-400deg) scale(1.5);opacity:0}}
+.plate{position:absolute;transform:translate(-50%,-50%);container-type:inline-size;transition:opacity .2s}
+.plate div{display:flex;flex-direction:column;align-items:center;justify-content:center;border-radius:5cqw;border:2.4cqw solid;font-family:"Barlow Semi Condensed",sans-serif;font-weight:600;white-space:nowrap;line-height:1;box-shadow:0 2cqw 5cqw rgba(0,0,0,.6);letter-spacing:0}
+.plate.in div{animation:drop .55s cubic-bezier(.2,1.5,.4,1)}
+@keyframes drop{from{transform:scale(2.6);opacity:0}}
+.plate small{font-size:9cqw;letter-spacing:.06em;margin-bottom:1cqw}
+.plate b{font-size:26cqw;font-weight:600}
+.jp b{font-size:24cqw}
+.tw b{font-size:21cqw}
+.eu div{flex-direction:row;justify-content:flex-start;aspect-ratio:4.2;overflow:hidden}
+.eu i{align-self:stretch;width:11cqw;background:#1546a0;margin-right:3cqw;flex:none}
+.eu b{font-size:17cqw}
+#view{position:absolute;right:14px;bottom:12px;z-index:2;font-size:12px;letter-spacing:.16em;padding:9px 16px;border-radius:30px;background:rgba(255,255,255,.1)}
+#now{position:absolute;left:16px;bottom:12px;z-index:2;font-size:12px;color:var(--dim);letter-spacing:.14em;max-width:62%}
+#now b{display:block;color:var(--txt);font-size:17px;font-weight:600;margin-bottom:2px}
+.panel{background:#0e1013;border-radius:20px 20px 0 0;padding-bottom:max(12px,env(safe-area-inset-bottom))}
+.tabs{display:flex;border-bottom:1px solid #22252b}
+.tabs button{flex:1;padding:14px 0 11px;font-size:15px;color:var(--dim);border-bottom:2px solid transparent}
+.tabs button.on{color:#fff;border-color:var(--or)}
+.row{display:flex;gap:8px;overflow-x:auto;padding:10px 14px 0;scrollbar-width:none}
+.row::-webkit-scrollbar{display:none}
+.row button{flex:none;border-radius:12px;background:#171a1f;border:1.5px solid transparent;font-size:12px;letter-spacing:.08em;color:var(--dim)}
+.row button.on{border-color:var(--or);color:#fff}
+#sub button{padding:8px 14px;border-radius:30px}
+.car{width:112px;height:88px;padding:6px}
+.car img{width:100%;height:52px;object-fit:contain;display:block}
+.rim{width:76px;height:96px;padding:7px 6px}
+.rim img{width:60px;height:60px;display:block;margin:0 auto 4px}
+.pl{width:128px;height:90px;padding:8px}
+.pl .plate{position:static;transform:none;width:88px;margin:0 auto 6px;height:42px;display:flex;align-items:center}
+.pl .plate div{width:100%}
+.pl span{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#done{display:block;width:calc(100% - 28px);margin:12px 14px 0;height:52px;border-radius:12px;background:var(--or);font-size:15px;letter-spacing:.24em;font-weight:600;color:#fff}
+dialog{margin:auto auto 0;width:100%;max-width:560px;border:0;border-radius:22px 22px 0 0;background:#111317;color:var(--txt);padding:22px 18px max(22px,env(safe-area-inset-bottom))}
+dialog::backdrop{background:rgba(0,0,0,.65)}
+dialog h2{font-size:26px;margin-bottom:12px}
+.line{display:flex;align-items:center;gap:12px;padding:12px 0;border-top:1px solid #24272e}
+.line>img{width:52px;height:52px;object-fit:contain}
+.line div{flex:1;font-size:13px;color:var(--dim)}
+.line div b{display:block;color:#fff;font-size:15px;font-weight:500}
+.line a{font-size:12px;padding:9px 14px;border-radius:30px;background:var(--or);font-weight:600;white-space:nowrap}
+.note{font-size:11.5px;color:var(--dim);line-height:1.8;margin:8px 0 12px}
+#shut{width:100%;height:46px;border-radius:12px;background:#1c1f25}
+@media (max-height:700px){.title p{display:none}.title h1{font-size:28px}.car{height:74px}.car img{height:42px}.rim,.pl{height:80px}.rim img{width:50px;height:50px}#done{height:46px;margin-top:8px}}
+</style>
+</head>
+<body>
+<div id="app">
+  <header><a href="index.html">‹ 回首頁</a><a href="play.html?v=18">去佈置台 ›</a></header>
+  <div class="title"><h1>CUSTOM GARAGE</h1><p>改裝台，換輪框、掛車牌</p></div>
+  <div id="stage">
+    <div id="word"></div>
+    <div id="cam"><div id="rig"><img id="body" alt=""></div></div>
+    <p id="now"></p>
+    <button id="view"></button>
+  </div>
+  <div class="panel">
+    <div class="tabs"><button data-t="car">車款</button><button data-t="rim">輪框</button><button data-t="plate">車牌</button></div>
+    <div class="row" id="sub"></div>
+    <div class="row" id="opts"></div>
+    <button id="done">看我的改裝清單</button>
+  </div>
+</div>
+<dialog id="list"><h2>我的改裝</h2><div id="lines"></div>
+  <p class="note">畫面是示意圖。換輪框要自己拆裝黏合，輪框能不能裝上你的車，請看蝦皮頁面的尺寸或先私訊詢問。車牌上的號碼依實際那一片金屬貼紙為準。</p>
+  <button id="shut">繼續改</button></dialog>
+<script src="data.js"></script>
+<script src="links.js?v=6"></script>
+<script>
+const $=id=>document.getElementById(id);
+const SHOPURL='https://shopee.tw/1994retro';
+// 側面圖的輪子位置：[x, y, 半徑]，都是相對圖片寬高的比例（半徑相對寬）
+const FIT={
+  gtw:{w:[[.233,.853,.096],[.796,.836,.100]],p:[.505,.815,.155]},
+  gtr:{w:[[.239,.830,.085],[.793,.825,.083]],p:[.500,.800,.145]},
+  gtk:{w:[[.225,.842,.084],[.784,.828,.085]],p:[.500,.800,.150]},
+  hyp:{w:[[.214,.835,.083],[.813,.817,.089]],p:[.500,.705,.150]},
+  m4:{w:[[.163,.819,.080],[.790,.812,.080]],p:[.500,.735,.160]},
+  mini:{w:[[.153,.880,.084],[.826,.876,.085]],p:[.500,.727,.200]},
+  cab:{w:[[.143,.875,.076],[.853,.870,.072]],p:[.500,.820,.170]}
+};
+const DESIGN={A:'密網',B:'七爪',C:'六爪',D:'五爪',E:'編織網',F:'交叉爪',G:'細五爪'};
+const COLOR={'08':'金','09':'白','10':'黑'};
+const GCOLOR={'01':'白','02':'金框金邊','03':'黑框金邊','04':'金框黑邊','05':'銀','06':'亮黑','07':'消光黑','08':'金','09':'白','10':'黑'};
+const RIMS={};for(const d of 'ABCDEF')RIMS[d]=['08','09','10'];RIMS.G=Object.keys(GCOLOR).sort();
+const colorName=c=>(c[0]==='G'?GCOLOR:COLOR)[c.slice(1)];
+const rimName=c=>`${DESIGN[c[0]]} ${colorName(c)}（${c[0]}-${c.slice(1)}）`;
+// 車牌款式，名稱照蝦皮選項。號碼是示意
+const jp=(top,no,bg,fg)=>({k:'jp',html:`<small>${top}</small><b>${no}</b>`,bg,fg,r:2});
+const us=(top,no,bg,fg)=>({k:'us',html:`<small>${top}</small><b>${no}</b>`,bg,fg,r:2});
+const eu=(no,bg='#f4f4ef')=>({k:'eu',html:`<i></i><b>${no}</b>`,bg,fg:'#14161a'});
+const uk=no=>({k:'uk',html:`<b>${no}</b>`,bg:'#ffd21f',fg:'#14161a',r:4.2});
+const PLATES=[
+  ['台灣車牌',229,{k:'tw',html:'<b>ABC-1688</b>',bg:'#f4f4ef',fg:'#14161a',r:2.4}],
+  ['日系超跑&暴走族 XK0003',209,jp('横浜 330','・8 93','#141518','#ffd21f')],
+  ['頭文字D系列 XK0021',209,jp('群馬 55','13-954','#f4f4ef','#1d5a35')],
+  ['灣岸MIDNIGHT XK0022',209,jp('品川 33','30-30','#f4f4ef','#1d5a35')],
+  ['日系家用車牌 XK0023',209,jp('足立 501','46-49','#f4f4ef','#1d5a35')],
+  ['日系賽車名人 XK0024',209,jp('名古屋 300','86-86','#f4f4ef','#1d5a35')],
+  ['日系風情車牌 XK0020',209,jp('京都 580','25-25','#ffd21f','#14161a')],
+  ['日系TLV專屬車牌XK0009',209,jp('練馬 5','の 20-23','#f4f4ef','#1d5a35')],
+  ['美國加州車牌XK0010',209,us('California','7TRD594','#f4f4ef','#17356f')],
+  ['美國加州肌肉車車牌XK0011',209,us('CALIFORNIA','MUS 598','#141518','#ffd21f')],
+  ['美國紐約70與50年代車牌XK0012',209,us('NEW YORK','671 BUS','#ffb51f','#14161a')],
+  ['英國車牌XK0016',209,uk('BD62 966')],
+  ['德國車牌XK0017',209,eu('IN RS 666')],
+  ['歐洲車牌XK0018',209,eu('B MW 9968')],
+  ['義大利車牌XK0019',209,eu('GR 775 KJ')],
+  ['瑞士車牌XK0008',209,{k:'ch',html:'<b>ZH·36512</b>',bg:'#f4f4ef',fg:'#14161a',r:3}]
+];
+const plateHTML=p=>`<div style="background:${p.bg};color:${p.fg};border-color:${p.k==='jp'||p.k==='us'?'#c9cbd0':'#1b1d21'};${p.r?'aspect-ratio:'+p.r:''}">${p.html}</div>`;
+
+let S={car:'gtw',rim:null,plate:null},tab='rim',design='A',close=false,peek=0;
+try{const o=JSON.parse(localStorage.getItem('ps-mod')||'null');if(o&&FIT[o.car]){S=o;if(S.rim)design=S.rim[0]}}catch(e){}
+const save=()=>{try{localStorage.setItem('ps-mod',JSON.stringify(S))}catch(e){}};
+const carName=()=>CARS.find(c=>c[0]===S.car)[1];
+const rear=()=>tab==='plate';
+const img=$('body'),rig=$('rig'),cam=$('cam');
+
+// 鏡頭：拉近時把指定位置移到畫面中間
+function frame(){
+  const f=FIT[S.car],on=close||peek;
+  if(!on){cam.style.transform='';}
+  else{
+    const [x,y]=rear()?f.p:f.w[0],k=rear()?2.3:2.6;
+    cam.style.transform=`translate(${(.5-x)*cam.offsetWidth*k}px,${(.5-y)*cam.offsetHeight*k}px) scale(${k})`;
+  }
+  $('view').textContent=on?'看全車':rear()?'車牌特寫':'輪框特寫';
+}
+function draw(anim){
+  const f=FIT[S.car];
+  img.onload=frame;
+  img.src=`img/spin/${S.car}-${rear()?4:2}.webp`;
+  rig.querySelectorAll('.wh,.plate').forEach(e=>e.remove());
+  if(!rear()&&S.rim)for(const [x,y,r] of f.w){
+    const d=document.createElement('div');d.className='wh'+(anim==='rim'?' spin':'');
+    d.style.cssText=`left:${x*100}%;top:${y*100}%;width:${r*200}%`;
+    d.innerHTML=`<img src="img/wheel/${S.rim}.webp" alt="">`;rig.append(d);
+  }
+  if(rear()&&S.plate!=null){
+    const p=PLATES[S.plate][2],d=document.createElement('div'),[x,y,w]=f.p;
+    d.className=`plate ${p.k}`+(anim==='plate'?' in':'');
+    d.style.cssText=`left:${x*100}%;top:${y*100}%;width:${w*100*(p.k==='eu'||p.k==='uk'?1.25:1)}%`;
+    d.innerHTML=plateHTML(p);rig.append(d);
+  }
+  if(anim==='car'){rig.classList.remove('in');void rig.offsetWidth;rig.classList.add('in')}
+  $('word').textContent=rear()?'PLATE':tab==='rim'?'WHEELS':'GARAGE';
+  $('now').innerHTML=rear()
+    ?(S.plate!=null?`<b>${PLATES[S.plate][0]}</b>$${PLATES[S.plate][1]}`:'<b>還沒掛車牌</b>下面挑一款')
+    :tab==='rim'?(S.rim?`<b>${rimName(S.rim)}</b>價格請看蝦皮`:'<b>原廠輪框</b>下面挑一款')
+    :`<b>${carName()}</b>先挑一台車`;
+  frame();
+}
+function chips(){
+  const sub=$('sub'),box=$('opts');
+  document.querySelectorAll('.tabs button').forEach(b=>b.classList.toggle('on',b.dataset.t===tab));
+  const btn=(cls,html,on,tap)=>{const b=document.createElement('button');b.className=cls+(on?' on':'');b.innerHTML=html;b.onclick=tap;return b};
+  sub.replaceChildren(...(tab==='rim'?Object.keys(RIMS).map(d=>btn('',DESIGN[d],d===design,()=>{design=d;chips()})):[]));
+  let list=[];
+  if(tab==='car')list=CARS.map(c=>btn('car',`<img src="img/spin/${c[0]}-2.webp" alt="">${c[1]}`,S.car===c[0],()=>pick('car',c[0])));
+  if(tab==='rim')list=[btn('rim','<img src="img/spin/'+S.car+'-2.webp" alt="" style="object-fit:contain">原廠',!S.rim,()=>pick('rim',null)),
+    ...RIMS[design].map(n=>{const c=design+n;return btn('rim',`<img src="img/wheel/${c}.webp" alt="">${colorName(c)}`,S.rim===c,()=>pick('rim',c))})];
+  if(tab==='plate')list=[btn('pl','<div class="plate"></div><span>不掛</span>',S.plate==null,()=>pick('plate',null)),
+    ...PLATES.map(([n,,p],i)=>btn('pl',`<div class="plate ${p.k}">${plateHTML(p)}</div><span>${n.replace(/ ?XK\d+/,'').replace('車牌','')}</span>`,S.plate===i,()=>pick('plate',i)))];
+  const left=box.scrollLeft;box.replaceChildren(...list);box.scrollLeft=left;
+}
+function pick(key,v){
+  S[key]=v;save();chips();
+  clearTimeout(peek);peek=0;
+  // 換輪框或車牌時，鏡頭先拉近看一下再退回全車
+  if(key!=='car'&&v!=null&&!close)peek=setTimeout(()=>{peek=0;frame()},1700);
+  draw(key);
+}
+document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>{tab=b.dataset.t;close=false;clearTimeout(peek);peek=0;$('opts').scrollLeft=0;chips();draw('car')});
+$('view').onclick=()=>{const on=close||peek;clearTimeout(peek);peek=0;close=!on;frame()};
+addEventListener('resize',frame);
+$('done').onclick=()=>{
+  const line=(pic,name,sub,url)=>`<div class="line">${pic}<div><b>${name}</b>${sub}</div>${url?`<a href="${url}" target="_blank" rel="noopener">${url===SHOPURL?'逛賣場':'看商品'}</a>`:''}</div>`;
+  $('lines').innerHTML=
+    line(`<img src="img/spin/${S.car}-2.webp" alt="">`,carName(),'展示用車款','')+
+    (S.rim?line(`<img src="img/wheel/${S.rim}.webp" alt="">`,`德芙輪轂 ${S.rim[0]}-${S.rim.slice(1)}`,`${DESIGN[S.rim[0]]} ${colorName(S.rim)}，價格請看蝦皮`,itemURL('TT100')||SHOPURL):line('<span style="width:52px"></span>','輪框','還沒挑',''))+
+    (S.plate!=null?line('<span style="width:52px"></span>',PLATES[S.plate][0],`1:64 金屬車牌 $${PLATES[S.plate][1]}`,itemURL('TT085')||SHOPURL):line('<span style="width:52px"></span>','車牌','還沒挑',''));
+  $('list').showModal();
+};
+$('shut').onclick=()=>$('list').close();
+chips();draw('car');
+</script>
+</body>
+</html>
