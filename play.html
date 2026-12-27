@@ -188,7 +188,7 @@ dialog a.big{background:#f57c14;color:#fff}
     <div id="stage"><div id="bg"></div><div id="light"></div></div>
     <div class="hud">
       <a class="chip" href="index.html">‹ 返回</a>
-      <button class="chip" id="zoom" aria-pressed="false">放大</button>
+      <button class="chip" id="zoom" aria-pressed="false">近看</button>
       <button class="chip" id="clear">清空</button>
       <button class="chip" id="sound">聲音開</button>
     </div>
@@ -399,7 +399,7 @@ function setScene(next){
 }
 ['pointerup','pointercancel'].forEach(t=>addEventListener(t,()=>setTimeout(()=>app.classList.remove('holding'))));
 function setPan(v){const m=Math.max(0,(stage.offsetWidth-area.clientWidth)/2);pan=clamp(v,[-m,m]);stage.style.setProperty('--pan',pan+'px')}
-$('zoom').onclick=()=>{const on=stage.classList.toggle('zoom');$('zoom').textContent=on?'縮小':'放大';$('zoom').setAttribute('aria-pressed',on);setPan(on?pan:0)};
+$('zoom').onclick=()=>{const on=stage.classList.toggle('zoom');$('zoom').textContent=on?'全景':'近看';$('zoom').setAttribute('aria-pressed',on);setPan(on?pan:0)};
 area.addEventListener('pointerdown',e=>{
   if(e.target.closest('.item,.hud,.pill,#rot'))return;
   select(null);
@@ -526,7 +526,7 @@ setScene(SCENES.find(v=>v.img===(saved&&saved.sc))||SCENES[0]);
 update();
 // 從人偶頁按「放進場景」過來
 const want=new URLSearchParams(location.search).get('add');
-if(want&&fig(want)){$('intro').hidden=true;drop(want);history.replaceState(null,'','play.html')}
+if(want&&fig(want)){$('intro').hidden=true;drop(want);history.replaceState(null,'','play.html?v=3')}
 </script>
 </body>
 </html>
