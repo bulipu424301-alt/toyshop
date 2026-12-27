@@ -237,7 +237,7 @@ html.pz,html.pz *{touch-action:auto!important}
   <img id="photo" alt="你擺的場景">
   <h3 class="used">這套用了什麼</h3>
   <ul id="mine"></ul>
-  <p class="note">點商品會開蝦皮賣場，價格以蝦皮頁面為準。車子沒有列在清單裡。</p>
+  <p class="note">點「看商品」會開該商品的蝦皮頁面，規格在頁面上選，價格以蝦皮為準。車子沒有列在清單裡。</p>
   <a class="big" href="https://shopee.tw/1994retro" target="_blank" rel="noopener">到蝦皮賣場結帳</a>
   <button class="big" id="share">分享或儲存照片</button>
   <button class="big" id="close">繼續調整</button>
@@ -246,6 +246,7 @@ html.pz,html.pz *{touch-action:auto!important}
 <button id="unzoom" hidden>畫面縮回原本大小</button>
 <script src="data.js"></script>
 <script src="props.js"></script>
+<script src="links.js"></script>
 <script>
 const $=id=>document.getElementById(id),area=$('area'),stage=$('stage'),app=$('app');
 const fig=id=>FIGS.find(f=>f[0]===id),car=id=>CARS.find(c=>c[0]===id);
@@ -500,15 +501,13 @@ async function snapshot(){
   return o;
 }
 let shot;
-// 單一商品的蝦皮連結：拿到之後填在這裡，例如 a04:'https://shopee.tw/…'，場景用圖檔代號
-const SHOP='https://shopee.tw/1994retro',LINKS={};
 async function finish(){
   fx('flash',.5,.6);tone(1400,.06,'square',.05,500);
   const o=await snapshot();$('photo').src=o.toDataURL('image/jpeg',.92);
   o.toBlob(b=>shot=new File([b],'玩具收好場景.jpg',{type:'image/jpeg'}),'image/jpeg',.92);
   const people=items.filter(i=>fig(i.id)),ids=[...new Set(people.map(i=>i.id))];
   const total=people.reduce((t,i)=>t+fig(i.id)[2],0);
-  const row=(key,pic,name,price)=>`<li><a href="${LINKS[key]||SHOP}" target="_blank" rel="noopener"><img src="${pic}" alt=""><span>${name}</span><b>${price}</b><em>找商品 ›</em></a></li>`;
+  const row=(key,pic,name,price)=>`<li><a href="${buyURL(key)||SHOP}" target="_blank" rel="noopener"><img src="${pic}" alt=""><span>${name}</span><b>${price}</b><em>${buyURL(key)?'看商品':'逛賣場'} ›</em></a></li>`;
   $('mine').innerHTML=row(sc.img,`img/th/${sc.img}.jpg`,sc.name,'場景')
     +ids.map(id=>row(id,src(id),`${fig(id)[1]} ×${count(id)}`,`$${fig(id)[2]*count(id)}`)).join('')
     +(ids.length?`<li class="sum"><span>人偶與擺件合計</span><b>$${total.toLocaleString()}</b></li>`:'');
@@ -603,7 +602,7 @@ setScene(SCENES.find(v=>v.img===(saved&&saved.sc))||SCENES[0]);
 update();
 // 從人偶頁按「放進場景」過來
 const want=new URLSearchParams(location.search).get('add');
-if(want&&fig(want)){$('intro').hidden=true;drop(want);history.replaceState(null,'','play.html?v=12')}
+if(want&&fig(want)){$('intro').hidden=true;drop(want);history.replaceState(null,'','play.html?v=13')}
 // iPhone 會忽略 viewport 的縮放限制，雙指和連點要另外擋
 const vv=window.visualViewport,zoomed=()=>!!vv&&vv.scale>1.02;
 ['gesturestart','gesturechange','dblclick'].forEach(t=>document.addEventListener(t,e=>{if(!zoomed())e.preventDefault()},{passive:false}));
@@ -612,7 +611,7 @@ document.addEventListener('touchmove',e=>{if(e.touches.length>1&&!zoomed())e.pre
 const unzoom=$('unzoom');
 function fitUnzoom(){const z=zoomed();document.documentElement.classList.toggle('pz',z);unzoom.hidden=!z;if(z)Object.assign(unzoom.style,{left:vv.offsetLeft+vv.width/2+'px',top:vv.offsetTop+vv.height*.42+'px',scale:String(1/vv.scale)})}
 if(vv){vv.addEventListener('resize',fitUnzoom);vv.addEventListener('scroll',fitUnzoom)}
-unzoom.onclick=()=>{save();try{sessionStorage.setItem('skipIntro','1')}catch(e){}location.replace(location.pathname+'?v=12&r='+Date.now())};
+unzoom.onclick=()=>{save();try{sessionStorage.setItem('skipIntro','1')}catch(e){}location.replace(location.pathname+'?v=13&r='+Date.now())};
 try{if(sessionStorage.getItem('skipIntro')){sessionStorage.removeItem('skipIntro');intro.hidden=true}}catch(e){}
 </script>
 </body>
