@@ -17,7 +17,7 @@ header a{padding:8px 0}
 .title{padding:2px 18px 0}
 .title h1{font-size:clamp(30px,9.4vw,46px);line-height:1.05;margin:0}
 .title p{font-size:12px;color:var(--dim);letter-spacing:.3em;margin-top:4px}
-#stage{flex:1;position:relative;min-height:0;overflow:hidden;display:flex;align-items:center;justify-content:center;
+#stage{flex:1;position:relative;min-height:0;overflow:hidden;display:flex;align-items:center;justify-content:center;padding-bottom:58px;
   background:radial-gradient(70% 34% at 50% 66%,rgba(245,124,20,.20),transparent 70%),radial-gradient(90% 60% at 50% 20%,#1b1e24,#07080a 75%)}
 #stage:after{content:"";position:absolute;left:8%;right:8%;top:66%;height:1px;background:linear-gradient(90deg,transparent,rgba(245,124,20,.8),transparent)}
 #word{position:absolute;top:8%;left:0;right:0;text-align:center;font:900 italic clamp(44px,15vw,86px)/1 "Barlow Semi Condensed",sans-serif;color:transparent;-webkit-text-stroke:1px rgba(255,255,255,.11);white-space:nowrap}
@@ -69,8 +69,8 @@ header a{padding:8px 0}
 .eu div{flex-direction:row;justify-content:flex-start;aspect-ratio:4.2;overflow:hidden}
 .eu i{align-self:stretch;width:11cqw;background:#1546a0;margin-right:3cqw;flex:none}
 .eu b{font-size:17cqw}
-#view{position:absolute;right:14px;bottom:12px;z-index:2;font-size:12px;letter-spacing:.16em;padding:9px 16px;border-radius:30px;background:rgba(255,255,255,.1)}
-#now{position:absolute;left:16px;bottom:12px;z-index:2;font-size:12px;color:var(--dim);letter-spacing:.14em;max-width:62%}
+#view{position:absolute;right:14px;top:52px;z-index:2;font-size:12px;letter-spacing:.16em;padding:9px 16px;border-radius:30px;background:rgba(255,255,255,.1)}
+#now{position:absolute;left:16px;bottom:12px;z-index:2;font-size:12px;color:var(--dim);letter-spacing:.14em;right:16px}
 #now b{display:block;color:var(--txt);font-size:17px;font-weight:600;margin-bottom:2px}
 .panel{background:#0e1013;border-radius:20px 20px 0 0;padding-bottom:max(12px,env(safe-area-inset-bottom))}
 .tabs{display:flex;border-bottom:1px solid #22252b}
@@ -151,7 +151,7 @@ dialog h2{font-size:26px;margin-bottom:12px}
   <button id="shut2">知道了</button></dialog>
 <dialog id="photo"><h2 id="pname"></h2><img id="pimg" alt="整片車牌實拍"><p class="note" id="pnote"></p><button id="shut3">關閉</button></dialog>
 <dialog id="list"><h2>我的清單</h2><div id="lines"></div>
-  <p class="note">清單只存在你這支手機或電腦裡，不會自動放進蝦皮購物車。按「看商品」到蝦皮後，再選清單上的款式和尺寸。價格以蝦皮頁面為準。畫面是示意圖，換輪框要自己拆裝黏合，裝不裝得上請看尺寸或先私訊詢問。車牌一個選項是一整片。</p>
+  <p class="note">清單只存在你這支手機或電腦裡，不會自動放進蝦皮購物車。按「看商品」到蝦皮後，再選清單上的款式和尺寸。價格以蝦皮頁面為準。畫面是示意圖，換輪框要自己拆裝黏合，買之前請先量原車輪子的尺寸，挑最接近的買回去試裝。車牌一個選項是一整片。</p>
   <button id="copy">複製清單，貼給賣家確認</button>
   <button id="shut">繼續挑</button></dialog>
 <script src="data.js"></script>
@@ -257,7 +257,7 @@ function draw(anim){
     ?(S.plate?`<b>${plateTitle(S.plate)}</b>整片 $${plate(S.plate)[2]}${plate(S.plate)[5]?`，${plate(S.plate)[5]} 對`:''}`:'<b>還沒掛車牌</b>下面挑一款')
     :tab==='rim'?(S.rim?`<b>${rimName(S.rim)}</b>${uv&&!kicar(S.rim)?.[2]?'這款沒有螢光，看✦螢光版':sizeText(S.rim)}`:'<b>原廠輪框</b>下面挑一款')
     :`<b>${carName()}</b>先挑一台車`;
-  $('stage').classList.toggle('uv',uv);$('uv').hidden=rear();
+  $('stage').classList.toggle('uv',uv&&!rear());$('uv').hidden=rear();
   $('uv').textContent=uv?'關紫光燈':'開紫光燈';
   $('howto').hidden=rear();$('sheet').hidden=!(rear()&&S.plate);
   frame();
@@ -333,14 +333,25 @@ $('copy').onclick=async()=>{
   setTimeout(()=>$('copy').textContent='複製清單，貼給賣家確認',1600);
 };
 count();
+// 開燈用的圖先載好，按下去不會空白
+KICAR.filter(k=>k[2]).forEach(k=>{new Image().src=`img/rim/${k[0]}g.webp?r=4`});
+$('uv').onclick=()=>{uv=!uv;draw()};
+$('sheet').onclick=()=>{
+  const tw=S.plate[0]==='t';
+  $('pname').textContent=tw?'台灣味車牌':plateTitle(S.plate);
+  $('pimg').src=`img/plate/${tw?'twsheet':S.plate}.webp?r=2`;
+  $('pnote').textContent=`整片 $${plate(S.plate)[2]}，買一片就有上面全部的車牌。`;
+  $('photo').showModal();
+};
+$('shut3').onclick=()=>$('photo').close();
 $('howto').onclick=()=>$('guide').showModal();
 $('shut2').onclick=()=>$('guide').close();
 $('mm').oninput=e=>{
   const v=parseFloat(e.target.value),o=$('pickmm');
   if(!(v>=7&&v<=14)){o.textContent='';return}
-  const fit=list=>list.filter(x=>x<=v+.05).pop();
+  const fit=list=>list.reduce((a,b)=>Math.abs(b-v)<=Math.abs(a-v)?b:a);
   const d=fit(DEFU),k=fit([10.5,10.8]);
-  o.textContent=d?`建議：德芙選 ${d}mm${k?`，動態輪框看 ${k}mm 的款式`:''}`:'比 9mm 小，目前的尺寸可能裝不下，請先私訊詢問';
+  o.textContent=v>=8.7?`建議：德芙選 ${d}mm${k?`，動態輪框看 ${k}mm 的款式`:''}`:'比 9mm 小，目前的尺寸可能裝不下，請先私訊詢問';
 };
 $('shut').onclick=()=>$('list').close();
 chips();draw('car');
