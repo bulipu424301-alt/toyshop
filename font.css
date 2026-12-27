@@ -1,0 +1,62 @@
+/* 全站字體：英數用 Barlow Semi Condensed（細長），中文用較細的黑體、字距拉開 */
+@import url('https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@300;400;500;600;900&family=Noto+Sans+TC:wght@300;400;500;900&display=swap');
+body,button,input{font-family:"Barlow Semi Condensed","Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif}
+body{font-weight:300;letter-spacing:.04em}
+
+/* 標題：細、寬、不加粗 */
+h1,h2,.hero h1,#intro h1{font-weight:300;letter-spacing:.14em;text-transform:uppercase}
+.hero h1{font-size:clamp(34px,9.2vw,68px);line-height:1.3;margin-bottom:10px}
+#intro h1{font-size:clamp(22px,6.6vw,30px)}
+h2{font-size:clamp(26px,7vw,46px)}
+.hero p,#intro .txt p,.sub{font-weight:300;letter-spacing:.22em;font-size:13px}
+h3,.name,.tile b,.slide b,.card h3,.acts b,#show h3,.facts h3{font-weight:400;letter-spacing:.14em}
+#menu a{font-weight:300;letter-spacing:.2em;font-size:21px}
+
+/* 按鈕與標籤 */
+.wide,#enter,.acts button,.acts #next,.slide a,.slide button,.card a,dialog .big,.acts a{font-weight:500;letter-spacing:.24em;text-indent:.24em;font-size:15px}
+.chip,.tabs button,.cats button,nav a,.top a{font-weight:400;letter-spacing:.14em}
+.tabs button.on,.cats button.on,nav a.on{font-weight:500}
+.card b,.slot span,.slot i{letter-spacing:.04em}
+.card b{font-weight:500;font-size:20px}
+#show .word{font-weight:300;font-style:normal;letter-spacing:.18em}
+
+/* 大字：照蝦皮商品圖，粗黑、右斜、橘白兩行 */
+h1,h2,.hero h1,#intro h1{font-family:"Barlow Semi Condensed","Noto Sans TC","PingFang TC",sans-serif;font-weight:900;font-style:italic;letter-spacing:.02em;line-height:1.14;text-shadow:0 4px 0 #0009,0 6px 24px #000a}
+h1 span{display:block}
+h1 span:first-child:not(:only-child){color:#f57c14}
+.hero h1{font-size:clamp(52px,15.5vw,104px);margin-bottom:14px;padding-right:.1em}
+#intro h1{font-size:clamp(34px,10.4vw,48px)}
+#intro h1 span:first-child{color:#fff;font-size:.62em}
+#intro h1 span:last-child{color:#f57c14;font-size:1.3em}
+h2,main h1{font-size:clamp(34px,9.6vw,60px)}
+h2 small{font-weight:300;font-style:normal;text-shadow:none}
+h2:after,main h1:after{content:"";display:block;width:52px;height:5px;margin-top:8px;background:#f57c14;transform:skewX(-24deg)}
+main h2{font-size:30px}
+main h2:after{display:none}
+
+/* 英文小標：配在中文大字上面 */
+.en,h2[data-en]:before,h1[data-en]:before{font-family:"Barlow Semi Condensed",sans-serif;font-weight:600;font-style:italic;font-size:15px;letter-spacing:.32em;color:#f57c14;text-transform:uppercase;line-height:1.6;text-shadow:none}
+h2[data-en]:before,h1[data-en]:before{content:attr(data-en);display:block;margin-bottom:2px}
+.en{margin-bottom:6px}
+#intro .txt .en{font-size:13px;margin-bottom:-4px}
+
+/* 英文當主標，中文當小字 */
+.en,#intro .txt .en{font-family:"Barlow Semi Condensed",sans-serif;font-weight:900;font-style:italic;font-size:clamp(34px,10vw,64px);line-height:.98;letter-spacing:.01em;color:#fff;text-shadow:0 3px 0 #0009;margin-bottom:8px}
+.en span{display:block}
+.en span:first-child{color:#f57c14}
+h1,.hero h1,#intro h1{font-size:16px;font-weight:500;font-style:normal;letter-spacing:.3em;line-height:1.6;text-shadow:none;margin-bottom:4px}
+.hero .copy p{font-size:12px;margin-bottom:18px}
+#intro .txt .en{font-size:clamp(32px,9.4vw,44px);margin:0}
+h2[data-en]:before,h1[data-en]:before{font-weight:900;font-size:clamp(30px,8.6vw,52px);letter-spacing:.01em;color:#fff;line-height:1.05;margin-bottom:6px}
+h2,main h1{font-size:16px;font-weight:500;font-style:normal;letter-spacing:.3em;text-shadow:none}
+h2:after,main h1:after{width:36px;height:4px;margin-top:10px}
+main h2{font-size:18px}
+
+/* 中文標題：蝦皮商品圖用的葉子麵包青年體（轉成圖片） */
+img.zh{display:block;height:30px;width:auto;max-width:100%;object-fit:contain;object-position:left center}
+h1,.hero h1,#intro h1,h2,main h1,main h2{letter-spacing:0}
+.hero h1{margin:4px 0 8px}
+.hero h1 img.zh{height:34px}
+#intro h1 img.zh{height:28px;margin:0 auto;object-position:center}
+h2 img.zh{margin-top:4px}
+#intro h1 img.zh{width:auto}

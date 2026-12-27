@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#08090b">
+<title>玩具收好｜1:64 人偶與擺件</title>
+<style>
+:root{--bg:#08090b;--card:#16181c;--line:#2a2d33;--dim:#9a9ea6;--or:#f57c14;--pad:clamp(16px,4vw,56px)}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html{scroll-behavior:smooth;scroll-padding-top:128px}
+body{background:var(--bg);color:#fff;font-family:"Helvetica Neue","PingFang TC","Noto Sans TC",sans-serif;font-size:14px;line-height:1.5;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+[hidden]{display:none!important}
+svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round}
+.head{position:sticky;top:0;z-index:10;background:#08090bf5}
+.top{height:64px;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;padding:0 var(--pad)}
+.top button{justify-self:start;width:44px;height:44px;margin-left:-10px;display:grid;place-items:center}
+.top img{display:block;height:28px}
+.top>a:last-child{justify-self:end;font-weight:700;padding:10px 0}
+nav{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding:2px var(--pad) 12px}
+nav::-webkit-scrollbar{display:none}
+nav a{flex:none;height:40px;display:flex;align-items:center;padding:0 16px;border-radius:12px;background:#ffffff14;color:#c9ccd2;font-weight:700;white-space:nowrap}
+nav a.on{background:#fff;color:#000}
+#menu{position:fixed;inset:0;z-index:60;background:var(--bg);padding:10px var(--pad) 40px;display:flex;flex-direction:column;overflow:auto}
+#menu button{align-self:flex-start;flex:none;width:44px;height:44px;margin:0 0 20px -10px;display:grid;place-items:center}
+#menu a{display:flex;justify-content:space-between;padding:18px 0;font-size:24px;font-weight:700;border-bottom:1px solid var(--line)}
+#menu a:after{content:"›";color:var(--dim);font-weight:300}
+main{max-width:1200px;margin:auto;padding:0 var(--pad) 56px}
+h1{font-size:clamp(30px,8vw,56px);line-height:1.25;margin:28px 0 0}
+h2{font-size:24px;margin:40px 0 16px}
+h2 small{font-size:13px;color:var(--dim);font-weight:400;margin-left:10px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.card{background:var(--card);border-radius:20px;padding:12px;display:flex;flex-direction:column;gap:6px}
+.card img{width:100%;height:160px;object-fit:contain}
+.card h3{font-size:14px;line-height:1.4;min-height:40px}
+.card b{font-size:18px}
+.card a{display:flex;align-items:center;justify-content:center;height:48px;border-radius:12px;background:#fff;color:#000;font-weight:700}
+.card a:active{background:var(--or);color:#fff}
+.note{color:var(--dim);font-size:12px;margin-top:32px}
+.wide{display:flex;justify-content:center;align-items:center;height:56px;border-radius:12px;background:var(--or);font-weight:700;font-size:16px;margin-top:20px}
+@media(min-width:700px){.grid{grid-template-columns:repeat(4,minmax(0,1fr))}.wide{max-width:420px}}
+@media(min-width:1000px){.grid{grid-template-columns:repeat(6,minmax(0,1fr))}}
+</style>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="font.css">
+</head>
+<body>
+<div class="head">
+  <div class="top"><button id="open" aria-label="開啟選單"><svg viewBox="0 0 24 24"><path d="M3 7h18M3 12h18M3 17h18"/></svg></button><a href="index.html"><img src="img/logo.png" alt="玩具收好！"></a><a href="https://shopee.tw/1994retro" target="_blank" rel="noopener">蝦皮</a></div>
+  <nav id="nav" aria-label="分類"></nav>
+</div>
+<div id="menu" hidden>
+  <button id="shut" aria-label="關閉選單"><svg viewBox="0 0 24 24"><path d="M5 5l14 14M19 5L5 19"/></svg></button>
+  <a href="index.html">首頁</a><a href="play.html">開始佈置</a><a href="index.html#cars">車子</a><a href="index.html#scenes">場景</a><a href="shop.html">全部商品</a><a href="figures.html">人偶與擺件</a><a href="index.html#box">收納</a><a href="index.html#ship">出貨與售後</a><a href="https://shopee.tw/1994retro" target="_blank" rel="noopener">蝦皮賣場</a>
+</div>
+<main id="main"><h1 data-en="FIGURES &amp; PROPS"><img class="zh" src="img/title/people.png" alt="人偶與擺件"></h1><p class="note">價格僅供參考，以蝦皮頁面為準。照片背景經去背處理，款式與細節以實品為準。</p><a class="wide" href="play.html">開始佈置</a></main>
+<script src="data.js"></script>
+<script src="props.js"></script>
+<script>
+const main=document.getElementById('main'),nav=document.getElementById('nav'),note=main.querySelector('.note');
+const menu=document.getElementById('menu');
+document.getElementById('open').onclick=()=>{menu.hidden=false;document.body.style.overflow='hidden'};
+const shut=()=>{menu.hidden=true;document.body.style.overflow=''};
+document.getElementById('shut').onclick=shut;menu.querySelectorAll('a').forEach(a=>a.onclick=shut);
+CATS.forEach((c,i)=>{
+  const list=FIGS.filter(f=>f[4]===i&&f[0]!=='a09');
+  const a=document.createElement('a');a.href='#c'+i;a.textContent=c;nav.append(a);
+  const s=document.createElement('section');s.id='c'+i;
+  s.innerHTML=`<h2>${c}<small>${list.length} 款</small></h2><div class="grid">${list.map(([id,name,price])=>
+    `<div class="card"><img src="img/fig/${id}.webp" alt="${name}" loading="lazy"><h3>${name}</h3><b>$${price}</b><a href="play.html?add=${id}">放進場景</a></div>`).join('')}</div>`;
+  main.insertBefore(s,note);
+});
+// 圖片載入失敗時再抓一次
+document.addEventListener('error',e=>{const t=e.target;if(t.tagName==='IMG'&&!t.src.includes('?r'))t.src+='?r'},true);
+// 捲到哪一類，上面的分類就亮起來
+const links=[...nav.children];
+const mark=()=>{
+  let k=0;document.querySelectorAll('section').forEach((s,i)=>{if(s.getBoundingClientRect().top<150)k=i});
+  links.forEach((a,i)=>{
+    if(i===k&&!a.classList.contains('on'))nav.scrollTo({left:a.offsetLeft-60,behavior:'smooth'});
+    a.classList.toggle('on',i===k);
+  });
+};
+addEventListener('scroll',mark,{passive:true});mark();
+</script>
+</body>
+</html>

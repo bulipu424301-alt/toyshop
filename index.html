@@ -1,0 +1,260 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#08090b">
+<title>玩具收好｜1:64 小車場景、收納、人偶配件</title>
+<style>
+:root{--bg:#08090b;--card:#16181c;--line:#2a2d33;--dim:#9a9ea6;--or:#f57c14;--pad:clamp(20px,5vw,72px);--safe:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:#fff;font-family:"Helvetica Neue","PingFang TC","Noto Sans TC","Microsoft JhengHei",sans-serif;line-height:1.6;font-size:15px;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;cursor:pointer;background:none;border:0;-webkit-tap-highlight-color:transparent}
+svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+:focus-visible{outline:2px solid var(--or);outline-offset:3px}
+[hidden]{display:none!important}
+
+nav{position:fixed;z-index:50;left:0;right:0;top:0;height:64px;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;padding:0 var(--pad);background:linear-gradient(#000a,#0000);transition:background .3s}
+nav.solid{background:#08090bf2}
+nav button{justify-self:start;width:44px;height:44px;margin-left:-10px;display:grid;place-items:center}
+nav img{height:28px;display:block}
+nav>a:last-child{justify-self:end;font-size:14px;font-weight:700;padding:10px 0}
+
+#menu{position:fixed;inset:0;z-index:60;background:var(--bg);padding:10px var(--pad) 40px;display:flex;flex-direction:column;animation:in .25s;overflow:auto}
+@keyframes in{from{opacity:0}}
+#menu button{align-self:flex-start;flex:none;width:44px;height:44px;margin:0 0 20px -10px;display:grid;place-items:center}
+#menu a{display:flex;justify-content:space-between;align-items:center;padding:18px 0;font-size:24px;font-weight:700;border-bottom:1px solid var(--line)}
+#menu a:after{content:"›";color:var(--dim);font-weight:300}
+
+.hero{position:relative;height:100vh;height:100svh;min-height:560px;overflow:hidden;background:#000}
+.hero .bg{position:absolute;inset:0;background:center/cover no-repeat;opacity:0;transition:opacity 1.4s,transform 7s linear;transform:scale(1.02)}
+.hero .bg.on{opacity:1;transform:scale(1.12)}
+.hero:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,var(--bg) 0,#08090bcc 16%,#0000 46%)}
+.hero .copy{position:absolute;z-index:1;left:var(--pad);right:var(--pad);bottom:calc(84px + var(--safe))}
+h1{font-size:clamp(40px,11vw,80px);font-weight:700;line-height:1.15;margin-bottom:6px}
+.hero p{color:#d8dade;margin-bottom:20px}
+.wide{display:flex;justify-content:center;align-items:center;height:56px;border-radius:12px;font-weight:700;font-size:16px;background:var(--or);max-width:420px}
+.wide.glass{background:#ffffff26;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+.down{position:absolute;z-index:1;left:50%;bottom:calc(20px + var(--safe));translate:-50% 0;width:44px;height:44px;display:grid;place-items:center;animation:bob 2s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(7px)}}
+.pause{position:absolute;z-index:1;right:var(--pad);bottom:calc(22px + var(--safe));width:40px;height:40px;border-radius:50%;background:#ffffff26;font-size:11px}
+
+h2{font-size:clamp(30px,8vw,56px);font-weight:700;line-height:1.25}
+.sub{color:var(--dim);margin-top:10px}
+section{padding:88px var(--pad) 0}
+
+/* 車子：往下滑，車子跟著轉 */
+#cars{height:280vh;height:280svh;padding:0;position:relative}
+.stick{position:sticky;top:0;height:100vh;height:100svh;min-height:560px;display:flex;flex-direction:column;overflow:hidden;padding:80px var(--pad) calc(20px + var(--safe));background:radial-gradient(ellipse 90% 34% at 50% 52%,#f57c1430,#0000 70%)}
+.stick .sub{margin-top:4px}
+.turn{flex:1;position:relative;touch-action:pan-y;min-height:0;cursor:grab;user-select:none}
+.turn:before{content:"";position:absolute;left:50%;top:50%;width:min(100%,620px);height:120px;translate:-50% -20px;border:1px solid #f57c1466;border-radius:50%;box-shadow:0 0 50px #f57c1433,inset 0 0 40px #f57c1422}
+.turn div{position:absolute;left:50%;top:50%;width:min(100%,560px);translate:-50% -62%}
+.turn img{display:block;margin:auto;height:auto;pointer-events:none;filter:drop-shadow(0 18px 12px #000c)}
+.name{font-size:22px;font-weight:700;text-align:center;min-height:36px}
+.bar{height:2px;background:var(--line);margin:8px auto 10px;width:120px;flex:none}
+.bar i{display:block;height:100%;background:var(--or);width:0}
+.pick{display:flex;align-items:center;justify-content:center;margin-bottom:12px}
+.pick>button{width:44px;height:44px;font-size:26px;color:var(--dim)}
+.pick span{display:flex}
+.pick span button{width:20px;height:44px;position:relative}
+.pick span button:after{content:"";position:absolute;left:6px;top:18px;width:8px;height:8px;border-radius:8px;background:#fff4;transition:.25s}
+.pick span button[aria-pressed=true]{width:34px}
+.pick span button[aria-pressed=true]:after{width:22px;background:#fff}
+.stick .wide{width:100%;margin:0 auto;flex:none}
+
+/* 場景大卡片 */
+.stack{display:grid;gap:16px;margin-top:32px;grid-template-columns:repeat(auto-fill,minmax(min(100%,420px),1fr))}
+.tile{position:relative;display:block;width:100%;aspect-ratio:4/4.3;border-radius:24px;overflow:hidden;background:var(--card);text-align:left}
+.tile img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;scale:1.16;transition:scale 1.4s cubic-bezier(.2,.7,.2,1)}
+.tile.see img{scale:1}
+.tile:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#000d,#0000 40%)}
+.tile b,.tile i{position:absolute;z-index:1;bottom:22px}
+.tile b{left:22px;font-size:20px;line-height:40px}
+.tile i{right:18px;width:40px;height:40px;border-radius:50%;background:#ffffff30;font-style:normal;display:grid;place-items:center;font-size:18px}
+
+/* 左右滑 */
+.rail{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;margin:32px calc(var(--pad) * -1) 0;padding:0 var(--pad);scroll-padding:0 var(--pad);scrollbar-width:none}
+.rail::-webkit-scrollbar{display:none}
+.slide{flex:0 0 min(84%,400px);scroll-snap-align:start;position:relative;aspect-ratio:3/4.2;border-radius:24px;overflow:hidden;background:var(--card)}
+.slide img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.slide:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#000e 0,#000a 24%,#0000 52%)}
+.slide div{position:absolute;z-index:1;left:20px;right:20px;bottom:20px}
+.slide b{display:block;font-size:22px;margin-bottom:12px}
+.slide a,.slide button{display:flex;width:100%;height:50px;justify-content:center;align-items:center;border-radius:12px;background:#fff;color:#000;font-weight:700}
+.dots{display:flex;justify-content:center;gap:8px;margin-top:20px}
+.dots i{width:8px;height:8px;border-radius:8px;background:#fff4;transition:width .25s}
+.dots i.on{width:28px;background:#fff}
+
+.facts{margin-top:28px;border-top:1px solid var(--line)}
+.facts div{padding:22px 0;border-bottom:1px solid var(--line)}
+.facts h3{font-size:18px}
+.facts p{color:var(--dim)}
+footer{padding:64px var(--pad) calc(48px + var(--safe));color:var(--dim);font-size:13px}
+footer .wide{color:#fff;margin-bottom:28px}
+
+.rise{opacity:0;transform:translateY(34px);transition:opacity .8s,transform .8s cubic-bezier(.2,.7,.2,1)}
+.rise.see{opacity:1;transform:none}
+
+dialog{margin:auto;border:0;border-radius:24px;overflow:hidden;background:var(--card);color:#fff;width:min(92vw,70vh);padding:0}
+dialog::backdrop{background:#000e}
+#zoom{aspect-ratio:1;overflow:hidden;background:#000}
+#zoom img{width:100%;height:100%;object-fit:cover;display:block}
+dialog[open] #zoom img{animation:tour 14s 1s ease-in-out infinite}
+@keyframes tour{0%,100%{transform:none}20%,30%{transform:scale(1.9) translate(20%,18%)}45%,55%{transform:scale(1.9) translate(-20%,12%)}70%,80%{transform:scale(1.7) translate(0,-6%)}}
+.acts{padding:16px;display:grid;grid-template-columns:1fr auto;gap:10px;align-items:center}
+.acts b{grid-column:1/-1;font-size:18px}
+.acts button{height:56px;padding:0 22px;border-radius:12px;background:#ffffff1f}
+
+@media(max-width:799px){#first{background-position:78% center!important}}
+@media(min-width:800px){#first{-webkit-mask:linear-gradient(90deg,#0000 calc(100% - 66.7vh),#000 calc(100% - 46vh));mask:linear-gradient(90deg,#0000 calc(100% - 66.7vh),#000 calc(100% - 46vh))}.hero .copy{right:auto;width:520px}#first{background-size:auto 100%!important;background-position:right center!important}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}.rise{opacity:1;transform:none}.tile img{scale:1}}
+</style>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="font.css">
+</head>
+<body>
+<nav>
+  <button id="open" aria-label="開啟選單"><svg viewBox="0 0 24 24"><path d="M3 7h18M3 12h18M3 17h18"/></svg></button>
+  <a href="#top"><img src="img/logo.png" alt="玩具收好！"></a>
+  <a href="https://shopee.tw/1994retro" target="_blank" rel="noopener">蝦皮</a>
+</nav>
+<div id="menu" hidden>
+  <button id="shut" aria-label="關閉選單"><svg viewBox="0 0 24 24"><path d="M5 5l14 14M19 5L5 19"/></svg></button>
+  <a href="play.html">開始佈置</a><a href="shop.html">全部商品</a><a href="#cars">車子</a><a href="#scenes">場景</a><a href="#people">人偶與擺件</a><a href="#box">收納</a><a href="#ship">出貨與售後</a><a href="https://shopee.tw/1994retro" target="_blank" rel="noopener">蝦皮賣場</a>
+</div>
+
+<header class="hero" id="top">
+  <div class="bg on" id="first" style="background-image:url(img/hero-car.jpg)" data-n="1:64|小車世界" data-e="1:64|DIORAMA" data-s="場景・收納・人偶配件"></div>
+  <div class="bg" style="background-image:url(img/c2.jpg)" data-n="地下|停車場" data-e="UNDERGROUND|PARKING" data-s="把愛車停在燈光下"></div>
+  <div class="bg" style="background-image:url(img/c1.jpg)" data-n="美式|維修車庫" data-e="AMERICAN|GARAGE" data-s="紅磚牆、工具櫃和閣樓"></div>
+  <div class="bg" style="background-image:url(img/c14.jpg)" data-n="港風|街景" data-e="HONG KONG|STREET" data-s="招牌和霓虹燈"></div>
+  <div class="copy"><div class="en" id="en"><span>1:64</span><span>DIORAMA</span></div><h1><img class="zh" src="img/title/h0.png" alt="小車世界"></h1><p>場景・收納・人偶配件</p><a class="wide glass" href="play.html">開始佈置</a></div>
+  <a class="down" href="#cars" aria-label="往下看"><svg viewBox="0 0 24 24"><path d="M12 4v16M5 13l7 7 7-7"/></svg></a>
+  <button class="pause" aria-label="暫停輪播">❚❚</button>
+</header>
+
+<section id="cars">
+  <div class="stick">
+    <h2 data-en="360° SPIN"><img class="zh" src="img/title/spin.png" alt="轉一圈看看"></h2>
+    <p class="sub">往下滑或左右拖，車子會跟著轉。</p>
+    <div class="turn"><div><img id="car" alt=""></div></div>
+    <div class="name" id="cname"></div>
+    <div class="bar"><i></i></div>
+    <div class="pick"><button id="prev" aria-label="上一台">‹</button><span id="cdots"></span><button id="next" aria-label="下一台">›</button></div>
+    <a class="wide" href="play.html">進佈置台</a>
+  </div>
+</section>
+
+<section id="scenes">
+  <h2 data-en="SCENES" class="rise"><img class="zh" src="img/title/scenes.png" alt="場景"></h2>
+  <p class="sub rise">點圖片看細節。</p>
+  <div class="stack" id="stack"></div>
+</section>
+
+<section id="people">
+  <h2 data-en="FIGURES & PROPS" class="rise"><img class="zh" src="img/title/people.png" alt="人偶與擺件"></h2>
+  <p class="sub rise">幫場景加上人和生活感。</p>
+  <div class="rail">
+    <div class="slide"><img src="img/c9.jpg" alt="潮流穿搭人偶" loading="lazy"><div><b>潮流穿搭人偶</b><a href="figures.html">看人偶</a></div></div>
+    <div class="slide"><img src="img/c12.jpg" alt="家具擺件" loading="lazy"><div><b>家具擺件</b><a href="figures.html#c10">看擺件</a></div></div>
+    <div class="slide"><img src="img/c10.jpg" alt="街頭人偶" loading="lazy"><div><b>街頭人偶</b><a href="figures.html">看人偶</a></div></div>
+  </div>
+  <div class="dots"></div>
+</section>
+
+<section id="box">
+  <h2 data-en="STORAGE" class="rise"><img class="zh" src="img/title/box.png" alt="收納"></h2>
+  <p class="sub rise">小車收好，也看得到。</p>
+  <div class="rail" id="boxes"></div>
+  <div class="dots"></div>
+</section>
+
+<section id="ship">
+  <h2 data-en="SHIPPING" class="rise"><img class="zh" src="img/title/ship.png" alt="出貨與售後"></h2>
+  <p class="sub rise">台灣現貨</p>
+  <div class="facts">
+    <div class="rise"><h3>隔日到貨</h3><p>下午 2:00 前下單並選蝦皮隔日到，隔天送達，國定假日除外。</p></div>
+    <div class="rise"><h3>不滿意退費</h3><p>商品不滿意可以退費，請在蝦皮聊聊跟我們說。</p></div>
+    <div class="rise"><h3>蝦皮下單</h3><p>付款和物流都在蝦皮完成。</p></div>
+  </div>
+</section>
+
+<div style="padding:0 16px 40px;max-width:452px;margin:auto"><a href="shop.html" style="display:flex;justify-content:center;align-items:center;height:56px;border-radius:12px;background:#f57c14;font-weight:700;font-size:16px;letter-spacing:.2em">看全部商品</a></div>
+<footer><a class="wide" href="https://shopee.tw/1994retro" target="_blank" rel="noopener">逛全部商品</a>玩具收好！小車收納｜模型收納｜模型場景<br>部分情境圖由 AI 生成，畫面為示意，款式與細節以實品為準。</footer>
+
+<dialog id="dlg">
+  <div id="zoom"><img alt=""></div>
+  <div class="acts"><b></b><a class="wide" href="https://shopee.tw/1994retro" target="_blank" rel="noopener">蝦皮賣場</a><button id="close">關閉</button></div>
+</dialog>
+
+<script src="data.js"></script>
+<script>
+const $=s=>document.querySelector(s),all=s=>[...document.querySelectorAll(s)];
+const still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+
+/* 選單 */
+const menu=$('#menu');
+const shut=()=>{menu.hidden=true;document.body.style.overflow=''};
+$('#open').onclick=()=>{menu.hidden=false;document.body.style.overflow='hidden'};
+$('#shut').onclick=shut;all('#menu a').forEach(a=>a.onclick=shut);
+addEventListener('keydown',e=>{if(e.key==='Escape')shut()});
+
+/* 首頁大圖 */
+const bg=all('.hero .bg'),pause=$('.pause');let n=0,timer,playing=!still;
+function hero(i){n=i;bg.forEach((e,k)=>e.classList.toggle('on',k===i));$('h1').innerHTML=`<img class="zh" src="img/title/h${i}.png" alt="${bg[i].dataset.n.replace('|','')}">`;$('.hero p').textContent=bg[i].dataset.s;$('#en').innerHTML=bg[i].dataset.e.split('|').map(t=>`<span>${t}</span>`).join('');
+  pause.textContent=playing?'❚❚':'▶';pause.setAttribute('aria-label',playing?'暫停輪播':'播放輪播');
+  clearTimeout(timer);if(playing)timer=setTimeout(()=>hero((n+1)%bg.length),5500)}
+pause.onclick=()=>{playing=!playing;hero(n)};
+hero(0);
+
+/* 車子轉盤 */
+const SPIN={gtr:[.64,.98,1,.94,.64,.95,1,.94],m4:[0.6,0.99,1,0.94,0.6,0.95,1,0.97],hyp:[0.61,0.96,1,0.93,0.61,0.96,1,0.96],
+ gtw:[.6,.99,1,.89,.59,.91,1,.97],gtk:[.67,.99,.98,.96,.67,.96,1,.97],mini:[.59,.99,1,.99,.61,.93,1,.97],cab:[.55,.97,1,.94,.57,.97,1,.94]};
+const ids=Object.keys(SPIN),img=$('#car'),sec=$('#cars');let ci=0,drag=0,frame=-1;
+const loaded=new Set();
+function load(id){if(loaded.has(id))return;loaded.add(id);for(let k=0;k<8;k++)new Image().src=`img/spin/${id}-${k}.webp`}
+function progress(){const r=sec.getBoundingClientRect();return Math.min(1,Math.max(0,-r.top/(r.height-innerHeight||1)))}
+function paint(force){const p=progress(),id=ids[ci];$('.bar i').style.width=p*100+'%';
+  const f=((2+Math.round(p*8)+drag)%8+8)%8;if(f===frame&&!force)return;frame=f;
+  img.src=`img/spin/${id}-${f}.webp`;img.style.width=SPIN[id][f]*100+'%'}
+function pick(i){ci=(i+ids.length)%ids.length;const c=CARS.find(c=>c[0]===ids[ci]);
+  $('#cname').textContent=c?c[1]:'';img.alt=c?c[1]:'';
+  all('#cdots button').forEach((b,k)=>b.setAttribute('aria-pressed',k===ci));load(ids[ci]);paint(true)}
+ids.forEach((id,i)=>{const b=document.createElement('button');b.setAttribute('aria-label','第 '+(i+1)+' 台車');b.onclick=()=>pick(i);$('#cdots').append(b)});
+$('#prev').onclick=()=>pick(ci-1);$('#next').onclick=()=>pick(ci+1);
+let x0=null,d0=0;const turn=$('.turn');
+turn.onpointerdown=e=>{x0=e.clientX;d0=drag;turn.setPointerCapture(e.pointerId)};
+turn.onpointermove=e=>{if(x0===null)return;drag=d0-Math.round((e.clientX-x0)/34);paint()};
+turn.onpointerup=turn.onpointercancel=()=>x0=null;
+pick(0);
+new IntersectionObserver((es,o)=>{if(es[0].isIntersecting){ids.forEach(load);o.disconnect()}},{rootMargin:'600px'}).observe(sec);
+
+/* 場景與收納卡片 */
+const dlg=$('#dlg'),big=$('#zoom img');
+function show(id,name){big.src=`img/${id}.jpg`;big.alt=name;dlg.querySelector('b').textContent=name;dlg.showModal()}
+[['c1','美式維修車庫'],['c13','超商場景'],['c14','港風街景'],['c15','日本街景'],['c3','高架停車場'],['c4','貨櫃展示停車場'],['c2','地下停車場']].forEach(([id,name])=>{
+  const b=document.createElement('button');b.className='tile rise';b.innerHTML=`<img src="img/${id}.jpg" alt="${name}" loading="lazy"><b>${name}</b><i>→</i>`;b.onclick=()=>show(id,name);$('#stack').append(b)});
+[['c5','貨櫃款收納盒'],['c6','堆疊款展示盒'],['c7','透明手提收納箱'],['c8','風火輪吊卡保護殼']].forEach(([id,name])=>{
+  const d=document.createElement('div');d.className='slide';d.innerHTML=`<img src="img/${id}.jpg" alt="${name}" loading="lazy"><div><b>${name}</b><button>看大圖</button></div>`;d.querySelector('button').onclick=()=>show(id,name);$('#boxes').append(d)});
+$('#close').onclick=()=>dlg.close();
+dlg.onclick=e=>{if(e.target===dlg)dlg.close()};
+
+/* 左右滑的圓點 */
+all('.rail').forEach(r=>{const d=r.nextElementSibling,s=[...r.children];s.forEach(()=>d.append(document.createElement('i')));
+  const mark=()=>{const end=r.scrollLeft>0&&r.scrollLeft>=r.scrollWidth-r.clientWidth-4,k=end?s.length-1:Math.round(r.scrollLeft/(s[0].offsetWidth+14));[...d.children].forEach((e,i)=>e.classList.toggle('on',i===k))};
+  r.addEventListener('scroll',mark,{passive:true});mark()});
+
+/* 滑到才出現 */
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('see');io.unobserve(e.target)}}),{threshold:.15});
+all('.rise').forEach(e=>io.observe(e));
+
+const onScroll=()=>{$('nav').classList.toggle('solid',scrollY>40);paint()};
+addEventListener('scroll',onScroll,{passive:true});
+addEventListener('resize',()=>paint(true));
+onScroll();
+</script>
+</body>
+</html>
