@@ -16,6 +16,9 @@ button{font:inherit;color:inherit;cursor:pointer;background:none;border:0;touch-
 #stage{--h:min(100cqh,118cqw);position:absolute;height:var(--h);width:calc(var(--h) * 1.599);top:calc(50% - var(--h) / 2);left:calc(50% - var(--h) * .7995 + var(--pan,0px));transition:filter .6s}
 @media(min-width:700px){#stage{--h:min(100cqh,62cqw)}}
 #bg{position:absolute;inset:0;background:url(img/scene.jpg) center/cover}
+/* 整棟都要看得到的場景 */
+#stage.fit{--h:min(100cqh,72cqw)}
+@media(min-width:700px){#stage.fit{--h:min(100cqh,62cqw)}}
 /* 放大看人偶和擺件，畫面對準地面 */
 #stage.zoom{--h:calc(min(100cqh,118cqw) * 1.85);top:calc(50% - var(--h) * .66)}
 @media(min-width:700px){#stage.zoom{--h:calc(min(100cqh,62cqw) * 1.85)}}
@@ -238,7 +241,32 @@ const SCENES=[
  {name:'日本街景',img:'scene-jp',w:40,x:[.02,.98],y:[.2,.99],cars:[[.37,.96],[.64,.85],[.37,.77]],crop:[.1,.12,.8,.86],tone:'brightness(.93) sepia(.1) contrast(1.03)'},
  {name:'樓梯修車廠',img:'scene-stair',w:32,x:[.02,.98],y:[.3,.95],cars:[[.36,.88],[.66,.84],[.5,.77]],crop:[.02,.04,.96,.92],tone:'brightness(.95)'},
  {name:'塗鴉車庫',img:'scene-graffiti',w:32,x:[.02,.98],y:[.3,.95],cars:[[.36,.88],[.66,.84],[.5,.77]],crop:[.02,.04,.96,.92],tone:'brightness(.95)'},
- {name:'日式停車場',img:'scene-park',w:32,x:[.02,.98],y:[.3,.95],cars:[[.36,.88],[.66,.84],[.5,.77]],crop:[.02,.04,.96,.92],tone:'brightness(.95)'}
+ {name:'日式停車場',img:'scene-park',w:32,x:[.02,.98],y:[.3,.95],cars:[[.36,.88],[.66,.84],[.5,.77]],crop:[.02,.04,.96,.92],tone:'brightness(.95)'},
+ {name:'紅磚車庫',img:'sc-brick',w:33,x:[.04,.96],y:[0.74,0.95],cars:[[0.36,0.92],[0.66,0.86],[0.5,0.77]],crop:[.03,.03,.94,.94],tone:'brightness(.95)'},
+ {name:'保時捷展間',img:'sc-porsche',w:37,x:[.04,.96],y:[0.66,0.9],cars:[[0.36,0.86],[0.66,0.79],[0.5,0.70]],crop:[.03,.03,.94,.94],tone:'brightness(.95)'},
+ {name:'ADVAN 停車場',img:'sc-advanlot',w:37,x:[.04,.96],y:[0.66,0.91],cars:[[0.36,0.87],[0.66,0.80],[0.5,0.70]],crop:[.03,.03,.94,.94],tone:'brightness(.95)'},
+ {name:'HKS 停車場',img:'sc-hkslot',w:37,x:[.04,.96],y:[0.66,0.91],cars:[[0.36,0.87],[0.66,0.80],[0.5,0.70]],crop:[.03,.03,.94,.94],tone:'brightness(.95)'},
+ {name:'Shell 車庫',img:'sc-shell',w:32,x:[.04,.96],y:[0.75,0.87],cars:[[0.36,0.85],[0.66,0.82],[0.5,0.77]],crop:[.03,.03,.94,.94],tone:'brightness(.95)'},
+ {name:'HKS 改裝廠',img:'sc-hks',w:32,x:[.04,.96],y:[0.76,0.87],cars:[[0.36,0.85],[0.66,0.82],[0.5,0.78]],crop:[.03,.03,.94,.94],tone:'brightness(.95)'},
+ {name:'ADVAN 維修廠',img:'sc-advan',w:32,x:[.04,.96],y:[0.76,0.87],cars:[[0.36,0.85],[0.66,0.82],[0.5,0.78]],crop:[.03,.03,.94,.94],tone:'brightness(.95)'},
+ {name:'SPOON 車房',img:'sc-spoon',w:32,x:[.04,.96],y:[0.76,0.87],cars:[[0.36,0.85],[0.66,0.82],[0.5,0.78]],crop:[.03,.03,.94,.94],tone:'brightness(.95)'},
+ {name:'星巴克咖啡店',img:'sc-cafe',w:38,x:[.04,.96],y:[0.74,0.95],cars:[[0.36,0.92],[0.66,0.86],[0.5,0.77]],crop:[.03,.03,.94,.94],tone:'brightness(.95)'},
+ {name:'拉麵店街角',img:'sc-ramen',w:38,x:[.04,.96],y:[0.66,0.89],cars:[[0.36,0.86],[0.66,0.79],[0.5,0.69]],crop:[.03,.03,.94,.94],tone:'brightness(.95)'},
+ {name:'TOYO 修車廠',img:'sc-toyo',w:36,x:[.04,.96],y:[0.76,0.95],cars:[[0.36,0.92],[0.66,0.86],[0.5,0.79]],crop:[.03,.03,.94,.94],tone:'brightness(.95)'},
+ {name:'鐵皮改裝廠',img:'sc-works',w:38,x:[.04,.96],y:[0.66,0.82],cars:[[0.36,0.80],[0.66,0.75],[0.5,0.68]],crop:[.03,.03,.94,.94],tone:'brightness(.95)'},
+ {name:'灰色廠房',img:'sc-shop',w:38,x:[.04,.96],y:[0.66,0.84],cars:[[0.36,0.81],[0.66,0.76],[0.5,0.69]],crop:[.03,.03,.94,.94],tone:'brightness(.95)'},
+ {name:'戶外停車場',img:'sc-deck',w:24,x:[.04,.96],y:[0.68,0.94],cars:[[0.36,0.90],[0.66,0.82],[0.5,0.72]],crop:[.03,.03,.94,.94],tone:'brightness(.95)'},
+ {name:'雙層停車場',img:'sc-indoor',w:30,x:[.04,.96],y:[0.68,0.9],cars:[[0.36,0.87],[0.66,0.80],[0.5,0.71]],crop:[.03,.03,.94,.94],tone:'brightness(.95)'},
+ {name:'清水模地下停車場',img:'sc-ug1',w:33,x:[.04,.96],y:[0.64,0.75],cars:[[0.36,0.73],[0.66,0.70],[0.5,0.66]],crop:[.03,.03,.94,.94],tone:'brightness(.95)'},
+ {name:'地下停車場',img:'sc-ug2',w:33,x:[.04,.96],y:[0.64,0.74],cars:[[0.36,0.72],[0.66,0.70],[0.5,0.66]],crop:[.03,.03,.94,.94],tone:'brightness(.95)'},
+ {name:'天窗地下停車場',img:'sc-ug3',w:33,x:[.04,.96],y:[0.65,0.78],cars:[[0.36,0.76],[0.66,0.72],[0.5,0.67]],crop:[.03,.03,.94,.94],tone:'brightness(.95)'},
+ {name:'BMW 展間',img:'sc-bmw',w:38,x:[.04,.96],y:[0.72,0.87],cars:[[0.36,0.85],[0.66,0.80],[0.5,0.74]],crop:[.03,.03,.94,.94],tone:'brightness(.95)'},
+ {name:'賓士展間',img:'sc-benz',w:38,x:[.04,.96],y:[0.72,0.84],cars:[[0.36,0.82],[0.66,0.79],[0.5,0.74]],crop:[.03,.03,.94,.94],tone:'brightness(.95)'},
+ {name:'塗鴉賽道',img:'sc-track',w:34,x:[.04,.96],y:[0.55,0.74],cars:[[0.36,0.71],[0.66,0.65],[0.5,0.58]],crop:[.03,.03,.94,.94],tone:'brightness(.95)'},
+ {name:'山道彎角',img:'sc-forest',w:30,x:[.04,.96],y:[0.7,0.83],cars:[[0.36,0.81],[0.66,0.77],[0.5,0.72]],crop:[.03,.03,.94,.94],tone:'brightness(.95)'},
+ {name:'塗鴉牆路口',img:'sc-wall',w:32,x:[.04,.96],y:[0.76,0.91],cars:[[0.36,0.89],[0.66,0.84],[0.5,0.78]],crop:[.03,.03,.94,.94],tone:'brightness(.95)'},
+ {name:'櫻花鳥居',img:'sc-sakura',w:30,x:[.04,.96],y:[0.8,0.94],cars:[[0.36,0.92],[0.66,0.88],[0.5,0.82]],crop:[.03,.03,.94,.94],tone:'brightness(.95)'},
+ {name:'大阪路牌彎道',img:'sc-road',w:26,x:[.04,.96],y:[0.74,0.81],cars:[[0.36,0.80],[0.66,0.78],[0.5,0.75]],crop:[.03,.03,.94,.94],tone:'brightness(.95)'}
 ];
 let sc=SCENES[0];
 const clamp=(v,[a,b])=>Math.min(b,Math.max(a,v));
@@ -340,7 +368,7 @@ function update(){
   }));
   const person=f=>card({img:src(f[0]),text:'$'+f[2],on:count(f[0]),badge:count(f[0])||'',tap:()=>drop(f[0])});
   let list;
-  if(step===0)list=SCENES.map(v=>card({img:`img/${v.img}.jpg`,text:v.name,cls:'scene',on:v===sc,tap:()=>setScene(v)}));
+  if(step===0)list=SCENES.map(v=>card({img:`img/th/${v.img}.jpg`,text:v.name,cls:'scene',on:v===sc,tap:()=>setScene(v)}));
   if(step===1)list=[card({text:'✦ 展示模式',cls:'wide show',tap:()=>openShow(CARS[0][0])}),...CARS.map(c=>card({img:src(c[0]),text:c[1],cls:'wide',on:count(c[0]),badge:count(c[0])||'',tap:()=>addCar(c[0])}))];
   if(step===2)list=FIGS.filter(f=>f[4]===cat&&!HIDE.includes(f[0])).map(person);
   if(step===3)list=(pcat===5?[...FIGS.filter(f=>f[4]===5),...EXTRA.map(fig).filter(Boolean)]:FIGS.filter(f=>f[4]===pcat)).map(person);
@@ -360,10 +388,11 @@ function addCar(id){
 function setScene(next){
   sc=next;
   $('bg').style.backgroundImage=$('blur').style.backgroundImage=`url(img/${sc.img}.jpg)`;
-  stage.style.setProperty('--tone',sc.tone);
+  stage.style.setProperty('--tone',sc.tone);stage.classList.toggle('fit',sc.img.startsWith('sc-'));setPan(0);
   let n=0;
   items.forEach(i=>{
     if(car(i.id))[i.x,i.y]=sc.cars[n++%3];
+    else{i.x=clamp(i.x,sc.x);i.y=clamp(i.y,sc.y)}
     i.el.isConnected&&place(i);
   });
   setPan(0);tone(520,.15);update();
