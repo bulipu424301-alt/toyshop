@@ -201,7 +201,7 @@ const TW=['VIP-1688', 'VIP-8888', 'VIP-9999', 'OMG-5487', 'OMG-9487', 'WIN-1688'
 const PLATES=[...TW,...SHEETS];
 const plate=id=>PLATES.find(p=>p[0]===id);
 const GROUPS={tw:'台灣味',jp:'日系',us:'美國',eu:'歐洲'};
-const face=id=>id[0]==='t'?`<img src="img/plate/${id}.webp" alt="">`:plateHTML(plate(id)[3]);
+const face=id=>id[0]==='t'?`<img src="img/plate/${id}.webp?r=2" alt="">`:plateHTML(plate(id)[3]);
 const plateKind=id=>id[0]==='t'?'real':plate(id)[3].k;
 const plateTitle=id=>id[0]==='t'?`台灣味車牌 ${plate(id)[1]}`:`${plate(id)[1]}車牌`;
 const plateHTML=p=>`<div style="background:${p.bg};color:${p.fg};border-color:${p.k==='jp'||p.k==='us'?'#c9cbd0':'#1b1d21'};${p.r?'aspect-ratio:'+p.r:''}">${p.html}</div>`;
