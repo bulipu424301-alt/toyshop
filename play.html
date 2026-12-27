@@ -101,7 +101,7 @@ dialog a.big{background:var(--or);color:#111}
 .tabs{display:grid;grid-template-columns:repeat(5,1fr);border-bottom:1px solid #2f3238}
 .tabs button{height:46px;color:var(--dim);border-bottom:2px solid transparent}
 .tabs button.on{color:var(--txt);border-color:var(--or);font-weight:700}
-.chip.pill{position:absolute;left:50%;bottom:10px;translate:-50% 0;z-index:6;display:flex;gap:4px;width:min(84%,320px);height:auto;padding:4px;border-radius:14px;background:#0b0a0980;border:1px solid #ffffff40}
+.chip.pill{position:absolute;left:50%;top:calc(54px + env(safe-area-inset-top));translate:-50% 0;z-index:6;display:flex;gap:4px;width:min(84%,320px);height:auto;padding:4px;border-radius:14px;background:#0b0a0980;border:1px solid #ffffff40}
 .pill[hidden]{display:none}
 .pill button{flex:1;display:flex;align-items:center;justify-content:center;gap:4px;height:38px;border-radius:10px;background:#ffffff24;color:#fff;font-size:13px;font-weight:700;white-space:nowrap}
 .pill button[hidden]{display:none}
@@ -113,7 +113,7 @@ dialog a.big{background:var(--or);color:#111}
 .area:has(.pill:not([hidden])) .tip{display:none}
 /* 人偶很小，手指可點的範圍放大一圈 */
 .item:not(.car) .body:after{content:"";position:absolute;inset:-6px -10px}
-#rot{position:absolute;left:50%;top:calc(104px + env(safe-area-inset-top));translate:-50% 0;z-index:6;width:min(80%,300px);height:36px;accent-color:var(--or)}
+#rot{position:absolute;left:50%;top:calc(108px + env(safe-area-inset-top));translate:-50% 0;z-index:6;width:min(80%,300px);height:36px;accent-color:var(--or)}
 #rot[hidden],.holding #rot{display:none}
 /* 展示模式：滑動轉車、拉近 */
 #show{position:fixed;inset:0;z-index:500;background:#070605;touch-action:none;overflow:hidden;animation:showin .35s}
@@ -531,7 +531,7 @@ setScene(SCENES.find(v=>v.img===(saved&&saved.sc))||SCENES[0]);
 update();
 // 從人偶頁按「放進場景」過來
 const want=new URLSearchParams(location.search).get('add');
-if(want&&fig(want)){$('intro').hidden=true;drop(want);history.replaceState(null,'','play.html?v=6')}
+if(want&&fig(want)){$('intro').hidden=true;drop(want);history.replaceState(null,'','play.html?v=7')}
 // iPhone 會忽略 viewport 的縮放限制，雙指和連點要另外擋
 ['gesturestart','gesturechange','dblclick'].forEach(t=>document.addEventListener(t,e=>e.preventDefault(),{passive:false}));
 document.addEventListener('touchmove',e=>{if(e.touches.length>1)e.preventDefault()},{passive:false});
