@@ -28,15 +28,17 @@ button{font:inherit;color:inherit;cursor:pointer;background:none;border:0;touch-
 .item .body{position:absolute;left:0;bottom:0;width:100%;transform-origin:50% 100%}
 .item img{display:block;width:100%;pointer-events:none}
 /* 腳下接地影、往右後方的投影、配合車庫暖光的調色 */
-.item .contact{position:absolute;left:4%;width:92%;top:-5px;height:10px;border-radius:50%;background:radial-gradient(closest-side,#000d,#0007 55%,#0000)}
-.item.car .contact{left:2%;width:96%;top:-14px;height:24px}
+.item .contact{position:absolute;left:4%;width:92%;top:-6%;height:0;padding-bottom:12%;border-radius:50%}
+.item.car .contact{left:2%;width:96%}
+.item .ground{position:absolute;left:-10%;bottom:0;width:120%;pointer-events:none}
+.item.flip .ground{scale:-1 1}
 .item .cast{position:absolute;left:0;bottom:0;transform-origin:50% 100%;transform:skewX(-52deg) scaleY(.34);filter:brightness(0) blur(2.5px);opacity:.42}
 .item.car .cast,.item.prop .cast{display:none}
 .item .real{position:relative;filter:var(--tone,brightness(.95))}
 .item.car .real{filter:brightness(.92) sepia(.12) contrast(1.04)}
 .item.flip .body{transform:scaleX(-1)}
 .item.held .body{translate:0 -14px;scale:1.06}
-.item.held .contact{opacity:.45}
+.item.held .ground{opacity:.45}
 .item.walk .body{animation:step .32s steps(2) infinite}
 @keyframes step{50%{translate:0 -3px;rotate:1.5deg}}
 .item.fall .body{animation:fall .55s cubic-bezier(.4,1.6,.6,1)}
@@ -368,6 +370,35 @@ function fx(cls,x,y,text){
   e.style.left=x*100+'%';e.style.top=y*100+'%';if(cls!=='say')e.style.zIndex=Math.round(y*100);
   stage.append(e);setTimeout(()=>e.remove(),2300);return e;
 }
+// 影子照著每張圖的底部輪廓畫，斜角的車四個輪子才會都貼地
+const grounds={};
+function ground(img,isCar){
+  const key=img.src;if(grounds[key])return grounds[key];
+  const W=240,h=Math.max(1,Math.round(W*img.naturalHeight/img.naturalWidth)),m=24,t=document.createElement('canvas');
+  t.width=W;t.height=h;const tg=t.getContext('2d',{willReadFrequently:true});tg.drawImage(img,0,0,W,h);
+  const d=tg.getImageData(0,0,W,h).data,pts=[];
+  for(let x=0;x<W;x++)for(let y=h-1;y>=0;y--)if(d[(y*W+x)*4+3]>110){pts.push([x,y]);break}
+  const low=Math.max(...pts.map(q=>q[1])),reach=h*(isCar?.4:.16),hull=[];
+  for(const c of pts.filter(q=>q[1]>=low-reach)){
+    while(hull.length>1){const a=hull[hull.length-2],b=hull[hull.length-1];
+      if(b[1]<=a[1]+(c[1]-a[1])*(b[0]-a[0])/(c[0]-a[0]))hull.pop();else break}
+    hull.push(c);
+  }
+  const o=document.createElement('canvas');o.width=W+m*2;o.height=h+m*2;
+  const g=o.getContext('2d'),far=2000,thick=h*(isCar?.2:.05);
+  const soft=(blur,alpha,draw)=>{g.save();g.shadowColor=`rgba(0,0,0,${alpha})`;g.shadowBlur=blur;g.shadowOffsetX=far;g.translate(m-far,m);g.beginPath();draw();g.restore()};
+  const under=(up,down)=>{hull.forEach(([x,y],i)=>i?g.lineTo(x,y+down):g.moveTo(x,y+down));[...hull].reverse().forEach(([x,y])=>g.lineTo(x,y-up));g.fill()};
+  const line=w=>{g.lineWidth=w;g.lineCap=g.lineJoin='round';hull.forEach(([x,y],i)=>i?g.lineTo(x,y):g.moveTo(x,y));g.stroke()};
+  soft(20,.65,()=>under(thick,h*.08+4));
+  soft(7,.7,()=>under(thick*.6,h*.025+2));
+  soft(3,.85,()=>line(isCar?4:6));
+  return grounds[key]=o;
+}
+function shade(it){
+  const real=it.el.querySelector('.real'),c=it.el.querySelector('.ground');if(!real.naturalWidth)return;
+  const s=ground(real,!!car(it.id));c.width=s.width;c.height=s.height;c.getContext('2d').drawImage(s,0,0);
+  c.style.translate=`0 ${2400/s.height}%`;
+}
 function place(it){
   const depth=.75+(it.y-.35)*.55,w=it.w/sc.w*depth*(it.s||1);
   Object.assign(it.el.style,{left:(it.x-w/2)*100+'%',top:it.y*100+'%',width:w*100+'%',zIndex:2+Math.round(it.y*100)});
@@ -376,8 +407,9 @@ function add(id,x,y,{fall,flip,s:size=1,a=1}={}){
   const isCar=!!car(id),it={id,x,y,flip,s:size,a},img=new Image();
   items.push(it);
   const el=it.el=document.createElement('div');el.className='item'+(isCar?' car':isProp(id)?' prop':'')+(flip?' flip':'')+(fall?' fall':'');
-  el.innerHTML=`<div class="contact"></div><div class="body"><img class="cast" alt=""><img class="real" alt=""></div>`;
+  el.innerHTML=`<div class="contact"></div><canvas class="ground"></canvas><div class="body"><img class="cast" alt=""><img class="real" alt=""></div>`;
   const [cast,real]=el.querySelectorAll('img');
+  real.addEventListener('load',()=>shade(it));
   img.onload=()=>{
     if(!items.includes(it))return; // 圖片還沒載完就換場景或收掉了
     it.w=isCar?car(id)[2]:fig(id)[3]*img.width/img.height;cast.src=real.src=img.src;stage.append(el);place(it);
@@ -469,7 +501,7 @@ function drop(id){
 function addCar(id){
   if(locked(sc))return update();
   const n=items.filter(i=>car(i.id)).length,[x,y]=sc.cars[n%3];
-  const it=add(id,clamp(x+Math.floor(n/3)*.05,sc.x),y);setPan(0);
+  const it=add(id,clamp(x+Math.floor(n/3)*.05,sc.x),y,{a:sc.y[1]-sc.y[0]<=.1?2:x<.45?7:1});setPan(0);
   setTimeout(()=>{it.el.animate([{translate:'-90vw 0'},{translate:'0 0'}],{duration:1100,easing:'cubic-bezier(.15,.7,.2,1)'});tone(120,.9,'sawtooth',.04,260);update()},60);
 }
 function setScene(next){
@@ -541,9 +573,8 @@ async function snapshot(){
   if(night){g.fillStyle='rgba(8,14,40,.45)';g.fillRect(0,0,W0,H0)}
   [...items].filter(i=>i.el.isConnected).sort((a,b)=>a.y-b.y).forEach(it=>{
     const img=it.el.querySelector('.real'),w=parseFloat(it.el.style.width)/100*W0,h=w*img.naturalHeight/img.naturalWidth;
-    g.save();g.translate(it.x*W0,it.y*H0);
-    const sh=g.createRadialGradient(0,0,0,0,0,w/2);sh.addColorStop(0,'rgba(0,0,0,.75)');sh.addColorStop(1,'rgba(0,0,0,0)');
-    g.scale(1,car(it.id)?.16:.2);g.fillStyle=sh;g.beginPath();g.arc(0,0,w/2,0,7);g.fill();g.restore();
+    const gs=ground(img,!!car(it.id)),gw=w*1.2,gh=gw*gs.height/gs.width;
+    g.save();g.translate(it.x*W0,it.y*H0);if(it.flip)g.scale(-1,1);g.drawImage(gs,-gw/2,-gh+w*.1,gw,gh);g.restore();
     g.save();g.translate(it.x*W0,it.y*H0);if(it.flip)g.scale(-1,1);
     g.filter=night?'brightness(.6)':sc.tone;g.drawImage(img,-w/2,-h,w,h);g.restore();
   });
@@ -669,7 +700,7 @@ setScene(SCENES.find(v=>v.img===(saved&&saved.sc))||OPEN);
 update();
 // 從人偶頁按「放進場景」過來
 const want=new URLSearchParams(location.search).get('add');
-if(want&&fig(want)){$('intro').hidden=true;if(locked(sc))setScene(OPEN);drop(want);history.replaceState(null,'','play.html?v=23')}
+if(want&&fig(want)){$('intro').hidden=true;if(locked(sc))setScene(OPEN);drop(want);history.replaceState(null,'','play.html?v=24')}
 // iPhone 會忽略 viewport 的縮放限制，雙指和連點要另外擋
 const vv=window.visualViewport,zoomed=()=>!!vv&&vv.scale>1.02;
 ['gesturestart','gesturechange','dblclick'].forEach(t=>document.addEventListener(t,e=>{if(!zoomed())e.preventDefault()},{passive:false}));

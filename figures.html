@@ -53,9 +53,9 @@ h2 small{font-size:13px;color:var(--dim);font-weight:400;margin-left:10px}
 </div>
 <div id="menu" hidden>
   <button id="shut" aria-label="關閉選單"><svg viewBox="0 0 24 24"><path d="M5 5l14 14M19 5L5 19"/></svg></button>
-  <a href="index.html">首頁</a><a href="play.html?v=23">開始佈置</a><a href="index.html#cars">車子</a><a href="index.html#scenes">場景</a><a href="shop.html">全部商品</a><a href="figures.html">人偶與擺件</a><a href="index.html#box">收納</a><a href="index.html#ship">出貨與售後</a><a href="https://shopee.tw/1994retro" target="_blank" rel="noopener">蝦皮賣場</a>
+  <a href="index.html">首頁</a><a href="play.html?v=24">開始佈置</a><a href="index.html#cars">車子</a><a href="index.html#scenes">場景</a><a href="shop.html">全部商品</a><a href="figures.html">人偶與擺件</a><a href="index.html#box">收納</a><a href="index.html#ship">出貨與售後</a><a href="https://shopee.tw/1994retro" target="_blank" rel="noopener">蝦皮賣場</a>
 </div>
-<main id="main"><h1 data-en="FIGURES &amp; PROPS"><img class="zh" src="img/title/people.png" alt="人偶與擺件"></h1><p class="note">價格僅供參考，以蝦皮頁面為準。照片背景經去背處理，款式與細節以實品為準。</p><a class="wide" href="play.html?v=23">開始佈置</a></main>
+<main id="main"><h1 data-en="FIGURES &amp; PROPS"><img class="zh" src="img/title/people.png" alt="人偶與擺件"></h1><p class="note">價格僅供參考，以蝦皮頁面為準。照片背景經去背處理，款式與細節以實品為準。</p><a class="wide" href="play.html?v=24">開始佈置</a></main>
 <script src="data.js"></script>
 <script src="props.js"></script>
 <script src="figs2.js?v=3"></script>
@@ -70,7 +70,7 @@ CATS.forEach((c,i)=>{
   const a=document.createElement('a');a.href='#c'+i;a.textContent=c;nav.append(a);
   const s=document.createElement('section');s.id='c'+i;
   s.innerHTML=`<h2>${c}<small>${list.length} 款</small></h2><div class="grid">${list.map(([id,name,price])=>
-    `<div class="card"><img src="img/fig/${id}.webp" alt="${name}" loading="lazy"><h3>${name}</h3><b>${price?'$'+price:'看蝦皮'}</b><a href="play.html?v=23&add=${id}">放進場景</a></div>`).join('')}</div>`;
+    `<div class="card"><img src="img/fig/${id}.webp" alt="${name}" loading="lazy"><h3>${name}</h3><b>${price?'$'+price:'看蝦皮'}</b><a href="play.html?v=24&add=${id}">放進場景</a></div>`).join('')}</div>`;
   main.insertBefore(s,note);
 });
 // 圖片載入失敗時再抓一次
