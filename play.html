@@ -2,7 +2,7 @@
 <html lang="zh-Hant">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="theme-color" content="#0b0a09">
 <title>玩具收好｜擺一個你喜歡的場景</title>
 <style>
@@ -175,6 +175,8 @@ dialog a.big{background:#f57c14;color:#fff}
 #enter{width:min(100%,420px);height:56px;border-radius:12px;background:#f57c14;color:#fff;font-size:16px;font-weight:700}
 #intro .go-wrap{left:20px;right:20px}
 .tip,#trash{bottom:28px}
+/* 佈置台不讓整頁縮放，免得下面按鈕跑出畫面 */
+html,body{touch-action:pan-x pan-y;overscroll-behavior:none}
 </style>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="font.css">
@@ -529,7 +531,10 @@ setScene(SCENES.find(v=>v.img===(saved&&saved.sc))||SCENES[0]);
 update();
 // 從人偶頁按「放進場景」過來
 const want=new URLSearchParams(location.search).get('add');
-if(want&&fig(want)){$('intro').hidden=true;drop(want);history.replaceState(null,'','play.html?v=4')}
+if(want&&fig(want)){$('intro').hidden=true;drop(want);history.replaceState(null,'','play.html?v=5')}
+// iPhone 會忽略 viewport 的縮放限制，雙指和連點要另外擋
+['gesturestart','gesturechange','dblclick'].forEach(t=>document.addEventListener(t,e=>e.preventDefault(),{passive:false}));
+document.addEventListener('touchmove',e=>{if(e.touches.length>1)e.preventDefault()},{passive:false});
 </script>
 </body>
 </html>
