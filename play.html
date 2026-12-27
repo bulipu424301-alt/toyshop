@@ -339,7 +339,7 @@ const SCENES=[
  {name:'大阪路牌彎道',img:'sc-road',w:26,x:[.04,.96],y:[0.74,0.81],cars:[[0.36,0.80],[0.66,0.78],[0.5,0.75]],crop:[.03,.03,.94,.94],tone:'brightness(.95)'}
 ];
 // 照片裡已經有車、有人，或罩著盒蓋的場景：只能看圖和加入購物籃，不開放擺放
-const VIEW=new Set(['sc-show-blue', 'sc-show-black', 'sc-show-brown', 'sc-t012', 'sc-t013', 'sc-t018a', 'sc-t018b', 'sc-t018c', 'sc-t026a', 'sc-t026b', 'sc-t043', 'sc-t081a', 'sc-t081b', 'sc-t113', 'sc-t011', 'sc-t015', 'sc-t021', 'sc-t029', 'sc-t030', 'sc-t049', 'sc-t050', 'sc-t054', 'sc-t067', 'sc-t098', 'sc-t103', 'sc-t115', 'sc-t133', 'sc-t134', 'sc-t135', 'sc-t141', 'sc-t104', 'sc-t116', 'sc-t122', 'sc-t123', 'sc-advan', 'sc-spoon', 'sc-wall', 'sc-sakura']);
+const VIEW=new Set(); // 目前沒有鎖任何場景
 const locked=v=>VIEW.has(v.img),OPEN=SCENES.find(v=>!locked(v));
 let sc=OPEN;
 const clamp=(v,[a,b])=>Math.min(b,Math.max(a,v));
@@ -665,7 +665,7 @@ setScene(SCENES.find(v=>v.img===(saved&&saved.sc))||OPEN);
 update();
 // 從人偶頁按「放進場景」過來
 const want=new URLSearchParams(location.search).get('add');
-if(want&&fig(want)){$('intro').hidden=true;if(locked(sc))setScene(OPEN);drop(want);history.replaceState(null,'','play.html?v=20')}
+if(want&&fig(want)){$('intro').hidden=true;if(locked(sc))setScene(OPEN);drop(want);history.replaceState(null,'','play.html?v=21')}
 // iPhone 會忽略 viewport 的縮放限制，雙指和連點要另外擋
 const vv=window.visualViewport,zoomed=()=>!!vv&&vv.scale>1.02;
 ['gesturestart','gesturechange','dblclick'].forEach(t=>document.addEventListener(t,e=>{if(!zoomed())e.preventDefault()},{passive:false}));
@@ -674,7 +674,7 @@ document.addEventListener('touchmove',e=>{if(e.touches.length>1&&!zoomed())e.pre
 const unzoom=$('unzoom');
 function fitUnzoom(){const z=zoomed();document.documentElement.classList.toggle('pz',z);unzoom.hidden=!z;if(z)Object.assign(unzoom.style,{left:vv.offsetLeft+vv.width/2+'px',top:vv.offsetTop+vv.height*.42+'px',scale:String(1/vv.scale)})}
 if(vv){vv.addEventListener('resize',fitUnzoom);vv.addEventListener('scroll',fitUnzoom)}
-unzoom.onclick=()=>{save();try{sessionStorage.setItem('skipIntro','1')}catch(e){}location.replace(location.pathname+'?v=20&r='+Date.now())};
+unzoom.onclick=()=>{save();try{sessionStorage.setItem('skipIntro','1')}catch(e){}location.replace(location.pathname+'?v=21&r='+Date.now())};
 try{if(sessionStorage.getItem('skipIntro')){sessionStorage.removeItem('skipIntro');intro.hidden=true}}catch(e){}
 </script>
 </body>
