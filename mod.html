@@ -27,7 +27,31 @@ header a{padding:8px 0}
 #rig.in{animation:drive .75s cubic-bezier(.2,.8,.2,1)}
 @keyframes drive{from{transform:translateX(70%);opacity:0}}
 .wh{position:absolute;aspect-ratio:1;border-radius:50%;transform:translate(-50%,-50%)}
-.wh img{width:100%;display:block;filter:drop-shadow(0 0 2px #000)}
+.wh img{width:100%;display:block;filter:brightness(.93) contrast(1.06)}
+.wh:before{content:"";position:absolute;inset:0;border-radius:50%;z-index:1;pointer-events:none;box-shadow:inset 0 8% 12% rgba(0,0,0,.55),0 0 0 1.5px rgba(0,0,0,.75)}
+#stage{transition:background .4s}
+#stage.uv{background:radial-gradient(70% 40% at 50% 62%,rgba(120,60,255,.35),transparent 70%),#04020a}
+#rig>img{transition:filter .4s}
+.uv #rig>img{filter:brightness(.34) saturate(.7)}
+.uv .wh img{filter:brightness(.55) saturate(1.5)}
+.uv .wh.glow img{filter:brightness(.95) saturate(1.8) drop-shadow(0 0 5px var(--g))}
+.uv .wh.glow:after{content:"";position:absolute;inset:-12%;border-radius:50%;z-index:2;pointer-events:none;mix-blend-mode:screen;background:radial-gradient(circle,var(--g) 0 22%,color-mix(in srgb,var(--g) 55%,transparent) 48%,transparent 72%);animation:pulse 1.8s ease-in-out infinite alternate}
+@keyframes pulse{to{opacity:.6}}
+#uv{position:absolute;right:14px;top:8px;z-index:2;font-size:12px;letter-spacing:.16em;padding:9px 16px;border-radius:30px;background:rgba(140,90,255,.28);border:1px solid rgba(170,130,255,.55)}
+#howto{position:absolute;left:14px;top:8px;z-index:2;font-size:12px;letter-spacing:.12em;padding:9px 14px;border-radius:30px;background:rgba(255,255,255,.1)}
+#guide{max-height:92dvh;overflow:auto}
+.steps{padding-left:20px;font-size:13px;color:var(--dim);line-height:1.7}
+.steps li{margin-bottom:8px}.steps li::marker{color:var(--or)}
+.steps b{display:block;color:#fff;font-size:15px;font-weight:600}
+#guide svg{display:block;width:200px;margin:6px auto 10px}
+.mm{display:flex;align-items:center;justify-content:center;gap:10px;font-size:15px}
+.mm input{width:92px;font:600 20px "Barlow Semi Condensed",sans-serif;text-align:center;padding:8px;border-radius:10px;border:1.5px solid var(--or);background:#07080a;color:#fff}
+#pickmm{min-height:22px;text-align:center;color:var(--or);font-weight:600;font-size:14px;margin-top:10px}
+#shut2{width:100%;height:46px;border-radius:12px;background:#1c1f25}
+#colors[hidden]{display:none}
+#colors{justify-content:space-between;gap:4px}
+.row button.dot{width:30px;height:30px;border-radius:50%;padding:3px;background:none}
+.dot i{display:block;width:100%;height:100%;border-radius:50%;box-shadow:0 0 0 1px rgba(255,255,255,.25)}
 .wh.spin img{animation:spin .7s cubic-bezier(.2,.7,.2,1)}
 @keyframes spin{from{transform:rotate(-400deg) scale(1.5);opacity:0}}
 .plate{position:absolute;transform:translate(-50%,-50%);container-type:inline-size;transition:opacity .2s}
@@ -55,7 +79,8 @@ header a{padding:8px 0}
 #sub button{padding:8px 14px;border-radius:30px}
 .car{width:112px;height:88px;padding:6px}
 .car img{width:100%;height:52px;object-fit:contain;display:block}
-.rim{width:76px;height:96px;padding:7px 6px}
+.rim{width:76px;height:96px;padding:7px 2px;white-space:nowrap}
+#opts .rim{font-size:11px;letter-spacing:0}
 .rim img{width:60px;height:60px;display:block;margin:0 auto 4px}
 .pl{width:128px;height:90px;padding:8px}
 .pl .plate{position:static;transform:none;width:88px;margin:0 auto 6px;height:42px;display:flex;align-items:center}
@@ -84,14 +109,32 @@ dialog h2{font-size:26px;margin-bottom:12px}
     <div id="cam"><div id="rig"><img id="body" alt=""></div></div>
     <p id="now"></p>
     <button id="view"></button>
+    <button id="uv"></button>
+    <button id="howto">怎麼挑尺寸</button>
   </div>
   <div class="panel">
     <div class="tabs"><button data-t="car">車款</button><button data-t="rim">輪框</button><button data-t="plate">車牌</button></div>
     <div class="row" id="sub"></div>
+    <div class="row" id="colors" hidden></div>
     <div class="row" id="opts"></div>
     <button id="done">看我的改裝清單</button>
   </div>
 </div>
+<dialog id="guide"><h2>怎麼挑輪子尺寸</h2>
+  <ol class="steps">
+    <li><b>拆下或直接量原本的輪子</b>用游標尺最準，手邊只有直尺也可以。</li>
+    <li><b>量含胎直徑</b>從輪胎外緣量到對面外緣，通過輪子中心。</li>
+    <li><b>挑最接近、不超過原本的尺寸</b>比原本大，可能會磨到葉子板。</li>
+  </ol>
+  <svg viewBox="0 0 220 150" role="img" aria-label="量輪胎外緣到外緣的直徑">
+    <circle cx="110" cy="66" r="56" fill="#15171b" stroke="#3a3e46" stroke-width="3"/><circle cx="110" cy="66" r="36" fill="none" stroke="#8b9099" stroke-width="4"/><circle cx="110" cy="66" r="6" fill="#8b9099"/>
+    <path d="M54 66V136M166 66V136" stroke="#f57c14" stroke-dasharray="3 3"/><path d="M54 132H166M62 127l-8 5 8 5M158 127l8 5-8 5" fill="none" stroke="#f57c14" stroke-width="2"/>
+    <text x="110" y="147" fill="#f4f5f6" font-size="11" text-anchor="middle">含胎直徑</text>
+  </svg>
+  <label class="mm">我量到 <input id="mm" type="number" inputmode="decimal" step="0.1" min="7" max="14" placeholder="10.2"> mm</label>
+  <p id="pickmm" aria-live="polite"></p>
+  <p class="note">德芙輪框：9、9.7、10.5mm，下單時選。KICAR 動態輪框：K 款裡米其林胎那幾款是 10.8mm，其餘 10.5mm。葉子板空間每台車不同，不確定就把量到的數字和車款私訊給我們。</p>
+  <button id="shut2">知道了</button></dialog>
 <dialog id="list"><h2>我的改裝</h2><div id="lines"></div>
   <p class="note">畫面是示意圖。換輪框要自己拆裝黏合，輪框能不能裝上你的車，請看蝦皮頁面的尺寸或先私訊詢問。車牌上的號碼依實際那一片金屬貼紙為準。</p>
   <button id="shut">繼續改</button></dialog>
@@ -100,22 +143,30 @@ dialog h2{font-size:26px;margin-bottom:12px}
 <script>
 const $=id=>document.getElementById(id);
 const SHOPURL='https://shopee.tw/1994retro';
-// 側面圖的輪子位置：[x, y, 半徑]，都是相對圖片寬高的比例（半徑相對寬）
+// 側面圖的位置，都是相對圖片寬高的比例。w 是兩顆輪圈 [x, y, 半徑(相對寬)]，保留車子原本的胎，只換裡面的輪圈
 const FIT={
-  gtw:{w:[[.233,.853,.096],[.796,.836,.100]],p:[.505,.815,.155]},
-  gtr:{w:[[.239,.830,.085],[.793,.825,.083]],p:[.500,.800,.145]},
-  gtk:{w:[[.225,.842,.084],[.784,.828,.085]],p:[.500,.800,.150]},
-  hyp:{w:[[.214,.835,.083],[.813,.817,.089]],p:[.500,.705,.150]},
-  m4:{w:[[.163,.819,.080],[.790,.812,.080]],p:[.500,.735,.160]},
-  mini:{w:[[.153,.880,.084],[.826,.876,.085]],p:[.500,.727,.200]},
-  cab:{w:[[.143,.875,.076],[.853,.870,.072]],p:[.500,.820,.170]}
+  gtw:{w:[[.233,.856,.0672],[.799,.832,.070]],p:[.505,.815,.155]},
+  gtr:{w:[[.238,.833,.0653],[.792,.831,.0637]],p:[.500,.800,.145]},
+  gtk:{w:[[.227,.841,.0639],[.785,.826,.0647]],p:[.500,.800,.150]},
+  hyp:{w:[[.216,.838,.0643],[.812,.817,.0689]],p:[.500,.705,.150]},
+  m4:{w:[[.163,.830,.0766],[.790,.821,.0766]],p:[.500,.735,.160]},
+  mini:{w:[[.152,.882,.0559],[.825,.879,.0566]],p:[.500,.727,.200]},
+  cab:{w:[[.150,.891,.0558],[.858,.881,.0528]],p:[.500,.820,.170]}
 };
-const DESIGN={A:'密網',B:'七爪',C:'六爪',D:'五爪',E:'編織網',F:'交叉爪',G:'細五爪'};
-const COLOR={'08':'金','09':'白','10':'黑'};
-const GCOLOR={'01':'白','02':'金框金邊','03':'黑框金邊','04':'金框黑邊','05':'銀','06':'亮黑','07':'消光黑','08':'金','09':'白','10':'黑'};
-const RIMS={};for(const d of 'ABCDEF')RIMS[d]=['08','09','10'];RIMS.G=Object.keys(GCOLOR).sort();
-const colorName=c=>(c[0]==='G'?GCOLOR:COLOR)[c.slice(1)];
-const rimName=c=>`${DESIGN[c[0]]} ${colorName(c)}（${c[0]}-${c.slice(1)}）`;
+// 德芙輪轂：系列 → 款式 → 有哪些色號
+const SERIES={"A":{"A":["01","02","03","04","05","06","07","08","09","10"],"B":["01","02","03","04","05","06","07","08","09","10"],"C":["01","02","03","04","05","06","07","08","09","10"],"D":["01","02","03","04","05","06","07","08","09","10"],"E":["01","02","03","04","05","06","07","08","09","10"],"F":["01","02","03","04","05","06","07","08","09"],"G":["01","02","03","04","05","06","07","08","09","10"]},"B":{"A":["01","02","03","04","05","06","07","08","09","10"],"B":["01","02","03","04","05","06","07","08","09","10"],"C":["01","02","03","04","05","06","07","08","09","10"],"D":["01","02","03","04","05","06","07","08","09","10"],"E":["01","02","03","04","05","06","07","08","09","10"]},"C":{"A":["01","02","03","04","05","06","07","08","09","10"],"B":["01","02","03","04","05","06","07","08","09","10"],"C":["01","02","03","04","05","06","07","08","09","10"],"D":["01","02","03","04","05","06","07","08","09","10"],"E":["01","02","03","04","05","06","07","08","09","10"]},"D":{"A":["01","02","03","04","05","06","07","08","09","10"],"B":["01","02","03","04","05","06","07","08","09","10"],"C":["01","02","03","04","05","06","07","08","09","10"],"D":["01","02","03","04","05","06","07","08","09","10"],"E":["01","02","03","04","05","06","07","08","09","10"],"F":["01","02","03","04","05","06","07","08","09","10"]},"E":{"A":["01","02","03","04","05","06","07","08","09","10"],"B":["01","02","03","04","05","06","07","08","09","10"],"C":["01","02","03","04","05","06","07","08","09","10"],"D":["01","02","03","04","05","06","07","08","09","10"],"E":["01","02","03","04","05","06","07","08","09","10"]},"F":{"A":["01","02","03","04","05","06","07","08","09","10"],"B":["01","02","03","04","05","06","07","08","09","10"],"C":["01","02","03","04","05","06","07","08","09","10"],"D":["01","02","03","04","05","06","07","08","09","10"],"E":["01","02","03","04","05","06","07","08","09","10"],"F":["01","02","03","04","05","06","07","08","09","10"],"G":["01","02","03","04","05","06","07","08","09","10"],"H":["01","02","03","04","05","06","07","08","09","10"]}};
+const COLORS={'01':['白','#eef0f4'],'02':['古銅','#c9a45c'],'03':['古銅配亮黑','linear-gradient(135deg,#c9a45c 50%,#111 50%)'],'04':['亮黑配古銅','linear-gradient(135deg,#111 50%,#c9a45c 50%)'],'05':['電鍍銀','#b9bec6'],'06':['亮黑','radial-gradient(circle at 30% 30%,#777,#050505 55%)'],'07':['消光黑','#2a2b2e'],'08':['銀配古銅','linear-gradient(135deg,#dfe3e8 50%,#c9a45c 50%)'],'09':['銀配白','linear-gradient(135deg,#aeb4bd 50%,#fff 50%)'],'10':['銀配亮黑','linear-gradient(135deg,#dfe3e8 50%,#111 50%)']};
+// KICAR 動態輪框。第三欄是紫光燈下的螢光顏色（示意）
+const KICAR=[['K01','螢光版 黑＋桃粉','#ff3d7f'],['K02','螢光版 桃紅＋螢光綠','#b6ff3a'],['K09','螢光版 綠色米其林','#ff8a1f'],['K10','螢光版 桃紅米其林','#ff5a2a'],['K11','螢光版 黑＋桃紅','#ff3fa0'],['K12','螢光版 黑＋螢光綠','#9dff3a'],['K03','金色'],['K04','銀色＋紅色'],['K05','黑色＋紅色'],['K06','黑色＋紫色'],['K07','白色＋紅色'],['K08','白色＋藍色']];
+// 含胎直徑（mm）。出處：TT100 主圖、TT140 選項圖
+const DEFU=[9,9.7,10.5];
+const KSHORT={K01:'✦黑桃粉',K02:'✦桃紅綠',K09:'✦綠米其林',K10:'✦紅米其林',K11:'✦黑桃紅',K12:'✦黑螢綠',K03:'金',K04:'銀紅',K05:'黑紅',K06:'黑紫',K07:'白紅',K08:'白藍'};
+const ksize=c=>+c.slice(1)>=9?10.8:10.5;
+const sizeText=c=>c[0]==='K'?`含胎直徑 ${ksize(c)}mm`:`尺寸可選 ${DEFU.join(' / ')}mm`;
+const kicar=c=>KICAR.find(k=>k[0]===c);
+const valid=c=>!!c&&(c[0]==='K'?!!kicar(c):!!SERIES[c[0]]?.[c[3]]?.includes(c.slice(1,3)));
+const tag=c=>`${c[0]}-${c.slice(1)}`;
+const rimName=c=>c[0]==='K'?`動態輪框 ${kicar(c)[1]}`:`${c[0]} 系列 ${tag(c)} ${COLORS[c.slice(1,3)][0]}`;
 // 車牌款式，名稱照蝦皮選項。號碼是示意
 const jp=(top,no,bg,fg)=>({k:'jp',html:`<small>${top}</small><b>${no}</b>`,bg,fg,r:2});
 const us=(top,no,bg,fg)=>({k:'us',html:`<small>${top}</small><b>${no}</b>`,bg,fg,r:2});
@@ -141,8 +192,8 @@ const PLATES=[
 ];
 const plateHTML=p=>`<div style="background:${p.bg};color:${p.fg};border-color:${p.k==='jp'||p.k==='us'?'#c9cbd0':'#1b1d21'};${p.r?'aspect-ratio:'+p.r:''}">${p.html}</div>`;
 
-let S={car:'gtw',rim:null,plate:null},tab='rim',design='A',close=false,peek=0;
-try{const o=JSON.parse(localStorage.getItem('ps-mod')||'null');if(o&&FIT[o.car]){S=o;if(S.rim)design=S.rim[0]}}catch(e){}
+let S={car:'gtw',rim:null,plate:null},tab='rim',ser='K',color='02',uv=false,close=false,peek=0;
+try{const o=JSON.parse(localStorage.getItem('ps-mod')||'null');if(o&&FIT[o.car]){S=o;if(!valid(S.rim))S.rim=null;else{ser=S.rim[0];if(ser!=='K')color=S.rim.slice(1,3)}}}catch(e){}
 const save=()=>{try{localStorage.setItem('ps-mod',JSON.stringify(S))}catch(e){}};
 const carName=()=>CARS.find(c=>c[0]===S.car)[1];
 const rear=()=>tab==='plate';
@@ -153,7 +204,7 @@ function frame(){
   const f=FIT[S.car],on=close||peek;
   if(!on){cam.style.transform='';}
   else{
-    const [x,y]=rear()?f.p:f.w[0],k=rear()?2.3:2.6;
+    const [x,y]=rear()?f.p:f.w[0],k=rear()?2.3:2.4;
     cam.style.transform=`translate(${(.5-x)*cam.offsetWidth*k}px,${(.5-y)*cam.offsetHeight*k}px) scale(${k})`;
   }
   $('view').textContent=on?'看全車':rear()?'車牌特寫':'輪框特寫';
@@ -166,7 +217,9 @@ function draw(anim){
   if(!rear()&&S.rim)for(const [x,y,r] of f.w){
     const d=document.createElement('div');d.className='wh'+(anim==='rim'?' spin':'');
     d.style.cssText=`left:${x*100}%;top:${y*100}%;width:${r*200}%`;
-    d.innerHTML=`<img src="img/wheel/${S.rim}.webp" alt="">`;rig.append(d);
+    d.innerHTML=`<img src="img/rim/${S.rim}.webp" alt="">`;
+    const g=S.rim[0]==='K'&&kicar(S.rim)[2];if(g){d.style.setProperty('--g',g);d.classList.add('glow')}
+    rig.append(d);
   }
   if(rear()&&S.plate!=null){
     const p=PLATES[S.plate][2],d=document.createElement('div'),[x,y,w]=f.p;
@@ -178,19 +231,30 @@ function draw(anim){
   $('word').textContent=rear()?'PLATE':tab==='rim'?'WHEELS':'GARAGE';
   $('now').innerHTML=rear()
     ?(S.plate!=null?`<b>${PLATES[S.plate][0]}</b>$${PLATES[S.plate][1]}`:'<b>還沒掛車牌</b>下面挑一款')
-    :tab==='rim'?(S.rim?`<b>${rimName(S.rim)}</b>價格請看蝦皮`:'<b>原廠輪框</b>下面挑一款')
+    :tab==='rim'?(S.rim?`<b>${rimName(S.rim)}</b>${uv&&!kicar(S.rim)?.[2]?'這款沒有螢光，看✦螢光版':sizeText(S.rim)}`:'<b>原廠輪框</b>下面挑一款')
     :`<b>${carName()}</b>先挑一台車`;
+  $('stage').classList.toggle('uv',uv);$('uv').hidden=rear();
+  $('uv').textContent=uv?'關紫光燈':'開紫光燈';
   frame();
 }
 function chips(){
   const sub=$('sub'),box=$('opts');
   document.querySelectorAll('.tabs button').forEach(b=>b.classList.toggle('on',b.dataset.t===tab));
   const btn=(cls,html,on,tap)=>{const b=document.createElement('button');b.className=cls+(on?' on':'');b.innerHTML=html;b.onclick=tap;return b};
-  sub.replaceChildren(...(tab==='rim'?Object.keys(RIMS).map(d=>btn('',DESIGN[d],d===design,()=>{design=d;chips()})):[]));
+  sub.replaceChildren(...(tab==='rim'?['K',...Object.keys(SERIES)].map(d=>btn('',d==='K'?'螢光・動態':d+' 系列',d===ser,()=>{ser=d;box.scrollLeft=0;chips()})):[]));
+  const colors=$('colors');colors.hidden=!(tab==='rim'&&ser!=='K');
+  if(!colors.hidden){const left=colors.scrollLeft;colors.replaceChildren(...Object.entries(COLORS).map(([n,[label,bg]])=>{const b=btn('dot',`<i style="background:${bg}"></i>`,n===color,()=>{
+      color=n;
+      // 車上已經裝了這個系列的輪框，換色時直接換上
+      if(S.rim&&S.rim[0]===ser&&valid(ser+n+S.rim[3]))pick('rim',ser+n+S.rim[3]);else chips()});
+    b.setAttribute('aria-label',label);b.title=label;return b}));colors.scrollLeft=left}
   let list=[];
   if(tab==='car')list=CARS.map(c=>btn('car',`<img src="img/spin/${c[0]}-2.webp" alt="">${c[1]}`,S.car===c[0],()=>pick('car',c[0])));
-  if(tab==='rim')list=[btn('rim','<img src="img/spin/'+S.car+'-2.webp" alt="" style="object-fit:contain">原廠',!S.rim,()=>pick('rim',null)),
-    ...RIMS[design].map(n=>{const c=design+n;return btn('rim',`<img src="img/wheel/${c}.webp" alt="">${colorName(c)}`,S.rim===c,()=>pick('rim',c))})];
+  if(tab==='rim'){
+    const rim=(c,label)=>btn('rim',`<img src="img/rim/${c}.webp" alt="" loading="lazy">${label}`,S.rim===c,()=>pick('rim',c));
+    list=[btn('rim','<img src="img/spin/'+S.car+'-2.webp" alt="" style="object-fit:contain">原廠',!S.rim,()=>pick('rim',null)),
+      ...(ser==='K'?KICAR.map(([c,n])=>rim(c,KSHORT[c])):Object.keys(SERIES[ser]).sort().filter(d=>valid(ser+color+d)).map(d=>rim(ser+color+d,tag(ser+color+d))))];
+  }
   if(tab==='plate')list=[btn('pl','<div class="plate"></div><span>不掛</span>',S.plate==null,()=>pick('plate',null)),
     ...PLATES.map(([n,,p],i)=>btn('pl',`<div class="plate ${p.k}">${plateHTML(p)}</div><span>${n.replace(/ ?XK\d+/,'').replace('車牌','')}</span>`,S.plate===i,()=>pick('plate',i)))];
   const left=box.scrollLeft;box.replaceChildren(...list);box.scrollLeft=left;
@@ -209,9 +273,19 @@ $('done').onclick=()=>{
   const line=(pic,name,sub,url)=>`<div class="line">${pic}<div><b>${name}</b>${sub}</div>${url?`<a href="${url}" target="_blank" rel="noopener">${url===SHOPURL?'逛賣場':'看商品'}</a>`:''}</div>`;
   $('lines').innerHTML=
     line(`<img src="img/spin/${S.car}-2.webp" alt="">`,carName(),'展示用車款','')+
-    (S.rim?line(`<img src="img/wheel/${S.rim}.webp" alt="">`,`德芙輪轂 ${S.rim[0]}-${S.rim.slice(1)}`,`${DESIGN[S.rim[0]]} ${colorName(S.rim)}，價格請看蝦皮`,itemURL('TT100')||SHOPURL):line('<span style="width:52px"></span>','輪框','還沒挑',''))+
+    (S.rim?line(`<img src="img/rim/${S.rim}.webp" alt="">`,S.rim[0]==='K'?'KICAR 動態輪框':`德芙輪轂 ${tag(S.rim)}`,`${S.rim[0]==='K'?kicar(S.rim)[1]:COLORS[S.rim.slice(1,3)][0]}，${sizeText(S.rim)}`,itemURL(S.rim[0]==='K'?'TT140':'TT100')||SHOPURL):line('<span style="width:52px"></span>','輪框','還沒挑',''))+
     (S.plate!=null?line('<span style="width:52px"></span>',PLATES[S.plate][0],`1:64 金屬車牌 $${PLATES[S.plate][1]}`,itemURL('TT085')||SHOPURL):line('<span style="width:52px"></span>','車牌','還沒挑',''));
   $('list').showModal();
+};
+$('uv').onclick=()=>{uv=!uv;draw()};
+$('howto').onclick=()=>$('guide').showModal();
+$('shut2').onclick=()=>$('guide').close();
+$('mm').oninput=e=>{
+  const v=parseFloat(e.target.value),o=$('pickmm');
+  if(!(v>=7&&v<=14)){o.textContent='';return}
+  const fit=list=>list.filter(x=>x<=v+.05).pop();
+  const d=fit(DEFU),k=fit([10.5,10.8]);
+  o.textContent=d?`建議：德芙選 ${d}mm${k?`，動態輪框看 ${k}mm 的款式`:''}`:'比 9mm 小，目前的尺寸可能裝不下，請先私訊詢問';
 };
 $('shut').onclick=()=>$('list').close();
 chips();draw('car');
