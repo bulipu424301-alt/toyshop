@@ -13,15 +13,12 @@ button{font:inherit;color:inherit;cursor:pointer;background:none;border:0;touch-
 .app{height:100vh;height:100dvh;max-width:1100px;margin:auto;display:flex;flex-direction:column}
 .area{flex:1;min-height:0;position:relative;overflow:hidden;container-type:size;touch-action:none}
 #blur{position:absolute;inset:-40px;background:url(img/scene.jpg) center/cover;filter:blur(30px) brightness(.35)}
-#stage{--h:min(100cqh,118cqw);position:absolute;height:var(--h);width:calc(var(--h) * 1.599);top:calc(50% - var(--h) / 2);left:calc(50% - var(--h) * .7995 + var(--pan,0px));transition:filter .6s}
-@media(min-width:700px){#stage{--h:min(100cqh,62cqw)}}
+#stage{--base:min(100cqh,118cqw);--h:calc(var(--base) * var(--z,1));position:absolute;height:var(--h);width:calc(var(--h) * 1.599);top:calc(50% - var(--h) / 2 + var(--pany,0px));left:calc(50% - var(--h) * .7995 + var(--pan,0px));transition:filter .6s}
+@media(min-width:700px){#stage{--base:min(100cqh,62cqw)}}
 #bg{position:absolute;inset:0;background:url(img/scene.jpg) center/cover}
 /* 整棟都要看得到的場景 */
-#stage.fit{--h:min(100cqh,72cqw)}
-@media(min-width:700px){#stage.fit{--h:min(100cqh,62cqw)}}
-/* 放大看人偶和擺件，畫面對準地面 */
-#stage.zoom{--h:calc(min(100cqh,118cqw) * 1.85);top:calc(50% - var(--h) * .66)}
-@media(min-width:700px){#stage.zoom{--h:calc(min(100cqh,62cqw) * 1.85)}}
+#stage.fit{--base:min(100cqh,72cqw)}
+@media(min-width:700px){#stage.fit{--base:min(100cqh,62cqw)}}
 #light{position:absolute;inset:0;z-index:200;pointer-events:none;background:radial-gradient(60% 50% at 48% 58%,#ffb25a1f,#0000 70%),radial-gradient(90% 90% at 50% 55%,#0000 55%,#000a);mix-blend-mode:normal}
 .item{position:absolute;height:0;cursor:grab}
 .item .body{position:absolute;left:0;bottom:0;width:100%;transform-origin:50% 100%}
@@ -345,6 +342,7 @@ function drag(it){
     const r=stage.getBoundingClientRect(),dx=e.clientX-r.left-it.x*r.width,dy=e.clientY-r.top-it.y*r.height;
     let moved=false,hot=false;select(null);clearTimeout(it.timer);el.classList.remove('walk');el.style.transition='';
     el.onpointermove=m=>{
+      if(pinching)return;
       if(!moved&&Math.hypot(m.clientX-e.clientX,m.clientY-e.clientY)<(e.pointerType==='touch'?12:7))return;
       if(!moved){moved=true;el.classList.add('held');app.classList.add('holding');tone(500,.07);buzz(10)}
       const t=$('trash').getBoundingClientRect();
@@ -353,6 +351,7 @@ function drag(it){
     };
     el.onpointerup=el.onpointercancel=()=>{
       el.onpointermove=null;el.classList.remove('held');app.classList.remove('holding');
+      if(pinching){$('trash').classList.remove('hot');return update()}
       if(!moved){select(it);if(SPIN[it.id])turn(it,it.a+1);else if(car(it.id)){it.flip=!it.flip;el.classList.toggle('flip',it.flip);save()}return talk(it)}
       if(hot){remove(it)}
       else{select(it);fx('dust',it.x,it.y);tone(170,.14,'sine',.16,70);buzz(18)}
@@ -409,7 +408,7 @@ function addCar(id){
 function setScene(next){
   sc=next;
   $('bg').style.backgroundImage=$('blur').style.backgroundImage=`url(img/${sc.img}.jpg)`;
-  stage.style.setProperty('--tone',sc.tone);stage.classList.toggle('fit',sc.img.startsWith('sc-'));setPan(0);
+  stage.style.setProperty('--tone',sc.tone);stage.classList.toggle('fit',sc.img.startsWith('sc-'));setView(1,0,0);
   let n=0;
   items.forEach(i=>{
     if(car(i.id))[i.x,i.y]=sc.cars[n++%3];
@@ -419,13 +418,53 @@ function setScene(next){
   setPan(0);tone(520,.15);update();
 }
 ['pointerup','pointercancel'].forEach(t=>addEventListener(t,()=>setTimeout(()=>app.classList.remove('holding'))));
-function setPan(v){const m=Math.max(0,(stage.offsetWidth-area.clientWidth)/2);pan=clamp(v,[-m,m]);stage.style.setProperty('--pan',pan+'px')}
-$('zoom').onclick=()=>{const on=stage.classList.toggle('zoom');$('zoom').textContent=on?'全景':'近看';$('zoom').setAttribute('aria-pressed',on);setPan(on?pan:0)};
+// 場景可以自由縮放：兩指開合、滾輪或「近看」鈕；只動場景，上下按鈕不動
+let Z=1,panY=0,pinching=false;
+function setView(z,x,y){
+  const base=stage.offsetWidth/Z,min=Math.min(1,area.clientWidth/base);
+  Z=clamp(z,[min,4]);stage.style.setProperty('--z',Z);
+  const mx=Math.max(0,(stage.offsetWidth-area.clientWidth)/2),my=Math.max(0,(stage.offsetHeight-area.clientHeight)/2);
+  pan=clamp(x,[-mx,mx]);panY=clamp(y,[-my,my]);
+  stage.style.setProperty('--pan',pan+'px');stage.style.setProperty('--pany',panY+'px');
+  const near=Z>1.05;$('zoom').textContent=near?'全景':'近看';$('zoom').setAttribute('aria-pressed',near);
+}
+const setPan=v=>setView(Z,v,panY);
+// 以畫面上的某一點為中心縮放
+function zoomAt(z,fx,fy,cx,cy){
+  setView(z,pan,panY);
+  const r=stage.getBoundingClientRect();
+  setView(Z,pan+cx-(r.left+fx*r.width),panY+cy-(r.top+fy*r.height));
+}
+$('zoom').onclick=()=>{if(Z>1.05)setView(1,0,0);else{setView(2,0,0);setView(2,0,-stage.offsetHeight*.16)}};
+const pts=new Map();let pin=null;
+const two=()=>{const [a,b]=[...pts.values()];return{d:Math.hypot(a.x-b.x,a.y-b.y)||1,x:(a.x+b.x)/2,y:(a.y+b.y)/2}};
 area.addEventListener('pointerdown',e=>{
-  if(e.target.closest('.item,.hud,.pill,#rot'))return;
+  if(e.isPrimary){pts.clear();pinching=false;pin=null}
+  if(e.target.closest('.hud,.pill,#rot'))return;
+  pts.set(e.pointerId,{x:e.clientX,y:e.clientY});
+  if(pts.size===2){
+    const t=two(),r=stage.getBoundingClientRect();pinching=true;
+    pin={d:t.d,z:Z,fx:(t.x-r.left)/r.width,fy:(t.y-r.top)/r.height};
+  }
+},true);
+addEventListener('pointermove',e=>{
+  if(!pts.has(e.pointerId))return;
+  pts.set(e.pointerId,{x:e.clientX,y:e.clientY});
+  if(pin&&pts.size>=2){const t=two();zoomAt(pin.z*t.d/pin.d,pin.fx,pin.fy,t.x,t.y)}
+},true);
+['pointerup','pointercancel'].forEach(k=>addEventListener(k,e=>{
+  pts.delete(e.pointerId);if(pts.size<2)pin=null;
+  if(!pts.size)setTimeout(()=>{if(!pts.size)pinching=false});
+},true));
+area.addEventListener('wheel',e=>{
+  e.preventDefault();const r=stage.getBoundingClientRect();
+  zoomAt(Z*Math.exp(-e.deltaY*.0025),(e.clientX-r.left)/r.width,(e.clientY-r.top)/r.height,e.clientX,e.clientY);
+},{passive:false});
+area.addEventListener('pointerdown',e=>{
+  if(e.target.closest('.item,.hud,.pill,#rot')||pinching)return;
   select(null);
-  const x=e.clientX,s=pan;area.setPointerCapture(e.pointerId);
-  area.onpointermove=m=>setPan(s+m.clientX-x);
+  const x=e.clientX,y=e.clientY,sx=pan,sy=panY;area.setPointerCapture(e.pointerId);
+  area.onpointermove=m=>{if(!pinching)setView(Z,sx+m.clientX-x,sy+m.clientY-y)};
   area.onpointerup=area.onpointercancel=()=>area.onpointermove=null;
 });
 $('sound').onclick=e=>{soundOn=!soundOn;e.currentTarget.textContent=soundOn?'聲音開':'聲音關'};
@@ -547,7 +586,7 @@ setScene(SCENES.find(v=>v.img===(saved&&saved.sc))||SCENES[0]);
 update();
 // 從人偶頁按「放進場景」過來
 const want=new URLSearchParams(location.search).get('add');
-if(want&&fig(want)){$('intro').hidden=true;drop(want);history.replaceState(null,'','play.html?v=9')}
+if(want&&fig(want)){$('intro').hidden=true;drop(want);history.replaceState(null,'','play.html?v=10')}
 // iPhone 會忽略 viewport 的縮放限制，雙指和連點要另外擋
 const vv=window.visualViewport,zoomed=()=>!!vv&&vv.scale>1.02;
 ['gesturestart','gesturechange','dblclick'].forEach(t=>document.addEventListener(t,e=>{if(!zoomed())e.preventDefault()},{passive:false}));
@@ -556,7 +595,7 @@ document.addEventListener('touchmove',e=>{if(e.touches.length>1&&!zoomed())e.pre
 const unzoom=$('unzoom');
 function fitUnzoom(){const z=zoomed();document.documentElement.classList.toggle('pz',z);unzoom.hidden=!z;if(z)Object.assign(unzoom.style,{left:vv.offsetLeft+vv.width/2+'px',top:vv.offsetTop+vv.height*.42+'px',scale:String(1/vv.scale)})}
 if(vv){vv.addEventListener('resize',fitUnzoom);vv.addEventListener('scroll',fitUnzoom)}
-unzoom.onclick=()=>{save();try{sessionStorage.setItem('skipIntro','1')}catch(e){}location.replace(location.pathname+'?v=9&r='+Date.now())};
+unzoom.onclick=()=>{save();try{sessionStorage.setItem('skipIntro','1')}catch(e){}location.replace(location.pathname+'?v=10&r='+Date.now())};
 try{if(sessionStorage.getItem('skipIntro')){sessionStorage.removeItem('skipIntro');intro.hidden=true}}catch(e){}
 </script>
 </body>
