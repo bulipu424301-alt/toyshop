@@ -382,6 +382,8 @@ $('mm').oninput=e=>{
 };
 $('shut').onclick=()=>$('list').close();
 preload(S.car);chips();draw('car');
+// 從首頁的購物籃點進來，直接打開清單
+if(location.hash==='#list'){history.replaceState(null,'',location.pathname+location.search);$('done').click()}
 </script>
 </body>
 </html>

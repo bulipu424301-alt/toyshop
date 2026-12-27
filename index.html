@@ -20,7 +20,10 @@ nav{position:fixed;z-index:50;left:0;right:0;top:0;height:64px;display:grid;grid
 nav.solid{background:#08090bf2}
 nav button{justify-self:start;width:44px;height:44px;margin-left:-10px;display:grid;place-items:center}
 nav img{height:28px;display:block}
-nav>a:last-child{justify-self:end;font-size:14px;font-weight:700;padding:10px 0}
+#basket{justify-self:end;position:relative;width:44px;height:44px;margin-right:-10px;display:grid;place-items:center}
+#basket svg{width:26px;height:26px;fill:none;stroke:#fff;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+#basket b{position:absolute;top:3px;right:2px;min-width:18px;height:18px;padding:0 5px;border-radius:9px;background:#f57c14;font-size:11px;line-height:18px;text-align:center;font-weight:700}
+#basket b[hidden]{display:none}
 
 #menu{position:fixed;inset:0;z-index:60;background:var(--bg);padding:10px var(--pad) 40px;display:flex;flex-direction:column;animation:in .25s;overflow:auto}
 @keyframes in{from{opacity:0}}
@@ -107,11 +110,11 @@ dialog[open] #zoom img{animation:tour 14s 1s ease-in-out infinite}
 <nav>
   <button id="open" aria-label="開啟選單"><svg viewBox="0 0 24 24"><path d="M3 7h18M3 12h18M3 17h18"/></svg></button>
   <a href="#top"><img src="img/logo.png" alt="玩具收好！"></a>
-  <a href="https://shopee.tw/1994retro" target="_blank" rel="noopener">蝦皮</a>
+  <a id="basket" href="mod.html?v=16#list" aria-label="我的清單"><svg viewBox="0 0 24 24"><path d="M3 9h18l-2 11H5zM8 9l3-6M16 9l-3-6M9 13v3M15 13v3"/></svg><b hidden></b></a>
 </nav>
 <div id="menu" hidden>
   <button id="shut" aria-label="關閉選單"><svg viewBox="0 0 24 24"><path d="M5 5l14 14M19 5L5 19"/></svg></button>
-  <a href="play.html?v=18">開始佈置</a><a href="mod.html?v=15">改裝台</a><a href="shop.html">全部商品</a><a href="#scenes">場景</a><a href="#people">人偶與擺件</a><a href="#box">收納</a><a href="#ship">出貨與售後</a><a href="https://shopee.tw/1994retro" target="_blank" rel="noopener">蝦皮賣場</a>
+  <a href="play.html?v=18">開始佈置</a><a href="mod.html?v=16">改裝台</a><a href="shop.html">全部商品</a><a href="#scenes">場景</a><a href="#people">人偶與擺件</a><a href="#box">收納</a><a href="#ship">出貨與售後</a><a href="https://shopee.tw/1994retro" target="_blank" rel="noopener">蝦皮賣場</a>
 </div>
 
 <header class="hero" id="top">
@@ -119,7 +122,7 @@ dialog[open] #zoom img{animation:tour 14s 1s ease-in-out infinite}
   <div class="bg" style="background-image:url(img/c2.jpg)" data-n="地下|停車場" data-e="UNDERGROUND|PARKING" data-s="把愛車停在燈光下"></div>
   <div class="bg" style="background-image:url(img/c1.jpg)" data-n="美式|維修車庫" data-e="AMERICAN|GARAGE" data-s="紅磚牆、工具櫃和閣樓"></div>
   <div class="bg" style="background-image:url(img/c14.jpg)" data-n="港風|街景" data-e="HONG KONG|STREET" data-s="招牌和霓虹燈"></div>
-  <div class="copy"><div class="en" id="en"><span>1:64</span><span>DIORAMA</span></div><h1><img class="zh" src="img/title/h0.png" alt="小車世界"></h1><p>場景・收納・人偶配件</p><a class="wide glass" href="play.html?v=18">開始佈置</a><a class="wide glass" href="mod.html?v=15" style="margin-top:10px;border:1.5px solid var(--or)">改裝台：換輪框、掛車牌</a></div>
+  <div class="copy"><div class="en" id="en"><span>1:64</span><span>DIORAMA</span></div><h1><img class="zh" src="img/title/h0.png" alt="小車世界"></h1><p>場景・收納・人偶配件</p><a class="wide glass" href="play.html?v=18">開始佈置</a><a class="wide glass" href="mod.html?v=16" style="margin-top:10px;border:1.5px solid var(--or)">改裝台：換輪框、掛車牌</a></div>
   <a class="down" href="#cars" aria-label="往下看"><svg viewBox="0 0 24 24"><path d="M12 4v16M5 13l7 7 7-7"/></svg></a>
   <button class="pause" aria-label="暫停輪播">❚❚</button>
 </header>
@@ -130,7 +133,7 @@ dialog[open] #zoom img{animation:tour 14s 1s ease-in-out infinite}
   <div class="show"><img id="spin" src="img/home/g-2.webp" alt="裝上桃紅米其林輪子的模型車，可左右滑動旋轉"></div>
   <p class="hint">‹ 左右滑動轉車 ›</p>
   <div class="wheels"><img src="img/rim/K01.webp?r=5" alt="" loading="lazy"><img src="img/rim/K09.webp?r=5" alt="" loading="lazy"><img src="img/rim/K10.webp?r=5" alt="" loading="lazy"><img src="img/rim/A02C.webp?r=5" alt="" loading="lazy"><img src="img/rim/K12.webp?r=5" alt="" loading="lazy"></div>
-  <a class="wide" href="mod.html?v=15">進改裝台</a>
+  <a class="wide" href="mod.html?v=16">進改裝台</a>
 </section>
 
 <section id="scenes">
@@ -194,6 +197,11 @@ function hero(i){n=i;bg.forEach((e,k)=>e.classList.toggle('on',k===i));$('h1').i
   clearTimeout(timer);if(playing)timer=setTimeout(()=>hero((n+1)%bg.length),5500)}
 pause.onclick=()=>{playing=!playing;hero(n)};
 hero(0);
+
+/* 購物籃件數：清單是改裝台存的 */
+function basket(){let n=0;try{n=(JSON.parse(localStorage.getItem('ps-cart'))||[]).reduce((a,i)=>a+i.q,0)}catch(e){}
+  const b=$('#basket b');b.textContent=n;b.hidden=!n;$('#basket').setAttribute('aria-label',n?`我的清單，${n} 件`:'我的清單')}
+addEventListener('pageshow',basket);
 
 /* 改裝台展示：換好輪子的車自己轉，手指滑動時跟著手指 */
 const spin=$('#spin'),show360=$('#cars .show'),SW=[.6,.99,1,.89,.59,.91,1,.97];let ang=2,x0=null,auto=null;
