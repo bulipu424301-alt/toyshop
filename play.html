@@ -101,19 +101,21 @@ dialog a.big{background:var(--or);color:#111}
 .tabs{display:grid;grid-template-columns:repeat(5,1fr);border-bottom:1px solid #2f3238}
 .tabs button{height:46px;color:var(--dim);border-bottom:2px solid transparent}
 .tabs button.on{color:var(--txt);border-color:var(--or);font-weight:700}
-.chip.pill{position:absolute;left:50%;top:calc(54px + env(safe-area-inset-top));translate:-50% 0;z-index:6;display:flex;gap:4px;width:min(84%,320px);height:auto;padding:4px;border-radius:14px;background:#0b0a0980;border:1px solid #ffffff40}
+.chip.pill{position:absolute;left:50%;top:calc(54px + env(safe-area-inset-top));translate:-50% 0;z-index:6;display:flex;gap:16px;height:auto;padding:0;background:none;border:0;border-radius:0;backdrop-filter:none;-webkit-backdrop-filter:none;pointer-events:none}
 .pill[hidden]{display:none}
-.pill button{flex:1;display:flex;align-items:center;justify-content:center;gap:4px;height:38px;border-radius:10px;background:#ffffff24;color:#fff;font-size:13px;font-weight:700;white-space:nowrap}
+.pill button{pointer-events:auto;display:flex;flex-direction:column;align-items:center;gap:3px;color:#fff;font-size:11px;font-weight:700;white-space:nowrap;text-shadow:0 1px 4px #000,0 0 3px #000}
 .pill button[hidden]{display:none}
-.pill button:active{scale:.94;background:var(--or)}
-.pill svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
-.pill button[data-a=del]{background:#e5372bb3}
+.pill i{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:#0b0a0999;border:2px solid #ffffffb3;box-shadow:0 4px 12px #000a}
+.pill button[data-a=big] i,.pill button[data-a=small] i{background:#f57c14d9;border-color:#fff}
+.pill button[data-a=del] i{background:#e5372bd9;border-color:#fff}
+.pill button:active i{scale:.9}
+.pill svg{width:20px;height:20px;fill:none;stroke:#fff;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
 .holding .pill{display:none}
 .item.sel .contact{outline:2px solid var(--or)}
 .area:has(.pill:not([hidden])) .tip{display:none}
 /* 人偶很小，手指可點的範圍放大一圈 */
 .item:not(.car) .body:after{content:"";position:absolute;inset:-6px -10px}
-#rot{position:absolute;left:50%;top:calc(108px + env(safe-area-inset-top));translate:-50% 0;z-index:6;width:min(80%,300px);height:36px;accent-color:var(--or)}
+#rot{position:absolute;left:50%;top:calc(122px + env(safe-area-inset-top));translate:-50% 0;z-index:6;width:min(80%,300px);height:36px;accent-color:var(--or)}
 #rot[hidden],.holding #rot{display:none}
 /* 展示模式：滑動轉車、拉近 */
 #show{position:fixed;inset:0;z-index:500;background:#070605;touch-action:none;overflow:hidden;animation:showin .35s}
@@ -177,6 +179,10 @@ dialog a.big{background:#f57c14;color:#fff}
 .tip,#trash{bottom:28px}
 /* 佈置台不讓整頁縮放，免得下面按鈕跑出畫面 */
 html,body{touch-action:pan-x pan-y;overscroll-behavior:none}
+button,a,.chip{touch-action:pan-x pan-y}
+html.pz,html.pz *{touch-action:auto!important}
+#unzoom{position:fixed;z-index:900;translate:-50% -50%;white-space:nowrap;background:var(--or);color:#fff;font-size:16px;font-weight:900;padding:16px 24px;border-radius:30px;box-shadow:0 10px 30px #000c}
+#unzoom[hidden]{display:none}
 </style>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="font.css">
@@ -199,7 +205,7 @@ html,body{touch-action:pan-x pan-y;overscroll-behavior:none}
     </div>
     <div class="chip tip" id="tip">想放哪就放哪，按住可以拖</div>
     <input type="range" id="rot" min="0" max="7" step="1" hidden aria-label="旋轉車子">
-    <div class="chip pill" id="pill" hidden><button data-a="show"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s4-6.5 10-6.5S22 12 22 12s-4 6.5-10 6.5S2 12 2 12zM12 9.5a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5z"/></svg><span>展示</span></button><button data-a="big"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><span>變大</span></button><button data-a="small"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/></svg><span>變小</span></button><button data-a="flip"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h14l-4-4M20 16H6l4 4"/></svg><span>翻面</span></button><button data-a="del"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M9 7V4h6v3M6.5 7l1 13h9l1-13M10 11v5M14 11v5"/></svg><span>移除</span></button></div>
+    <div class="chip pill" id="pill" hidden><button data-a="show"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s4-6.5 10-6.5S22 12 22 12s-4 6.5-10 6.5S2 12 2 12zM12 9.5a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5z"/></svg></i><span>展示</span></button><button data-a="big"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></i><span>變大</span></button><button data-a="small"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/></svg></i><span>變小</span></button><button data-a="flip"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h14l-4-4M20 16H6l4 4"/></svg></i><span>翻面</span></button><button data-a="del"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M9 7V4h6v3M6.5 7l1 13h9l1-13M10 11v5M14 11v5"/></svg></i><span>移除</span></button></div>
     <div class="chip" id="trash">拖到這裡收起來</div>
   </div>
   <div class="dock">
@@ -229,6 +235,7 @@ html,body{touch-action:pan-x pan-y;overscroll-behavior:none}
   <button class="big" id="close">繼續調整</button>
 </dialog>
 
+<button id="unzoom" hidden>畫面縮回原本大小</button>
 <script src="data.js"></script>
 <script src="props.js"></script>
 <script>
@@ -247,6 +254,15 @@ const SCENES=[
  {name:'樓梯修車廠',img:'scene-stair',w:32,x:[.02,.98],y:[.3,.95],cars:[[.36,.88],[.66,.84],[.5,.77]],crop:[.02,.04,.96,.92],tone:'brightness(.95)'},
  {name:'塗鴉車庫',img:'scene-graffiti',w:32,x:[.02,.98],y:[.3,.95],cars:[[.36,.88],[.66,.84],[.5,.77]],crop:[.02,.04,.96,.92],tone:'brightness(.95)'},
  {name:'日式停車場',img:'scene-park',w:32,x:[.02,.98],y:[.3,.95],cars:[[.36,.88],[.66,.84],[.5,.77]],crop:[.02,.04,.96,.92],tone:'brightness(.95)'},
+ {name:'藍色展示廳',img:'sc-show-blue',w:28,x:[.04,.96],y:[0.62,0.76],cars:[[0.36,0.74],[0.66,0.70],[0.5,0.64]],crop:[.03,.03,.94,.94],tone:'brightness(.95)'},
+ {name:'黑色展示廳',img:'sc-show-black',w:28,x:[.04,.96],y:[0.62,0.76],cars:[[0.36,0.74],[0.66,0.70],[0.5,0.64]],crop:[.03,.03,.94,.94],tone:'brightness(.95)'},
+ {name:'木紋展示廳',img:'sc-show-brown',w:28,x:[.04,.96],y:[0.62,0.76],cars:[[0.36,0.74],[0.66,0.70],[0.5,0.64]],crop:[.03,.03,.94,.94],tone:'brightness(.95)'},
+ {name:'街屋雙層車庫',img:'sc-duo-shop',w:36,x:[.04,.96],y:[0.64,0.83],cars:[[0.36,0.80],[0.66,0.74],[0.5,0.67]],crop:[.03,.03,.94,.94],tone:'brightness(.95)'},
+ {name:'超商雙層車庫',img:'sc-duo-mart',w:36,x:[.04,.96],y:[0.66,0.86],cars:[[0.36,0.83],[0.66,0.77],[0.5,0.69]],crop:[.03,.03,.94,.94],tone:'brightness(.95)'},
+ {name:'藍牆雙層車庫',img:'sc-duo-blue',w:36,x:[.04,.96],y:[0.68,0.88],cars:[[0.36,0.85],[0.66,0.79],[0.5,0.71]],crop:[.03,.03,.94,.94],tone:'brightness(.95)'},
+ {name:'夜景雙層車庫',img:'sc-duo-city',w:36,x:[.04,.96],y:[0.66,0.86],cars:[[0.36,0.83],[0.66,0.77],[0.5,0.69]],crop:[.03,.03,.94,.94],tone:'brightness(.95)'},
+ {name:'紅磚樓梯展間',img:'sc-duo-brick',w:34,x:[.04,.96],y:[0.68,0.9],cars:[[0.36,0.87],[0.66,0.80],[0.5,0.71]],crop:[.03,.03,.94,.94],tone:'brightness(.95)'},
+ {name:'白色長型車庫',img:'sc-long-white',w:34,x:[.04,.96],y:[0.58,0.71],cars:[[0.36,0.69],[0.66,0.65],[0.5,0.60]],crop:[.03,.03,.94,.94],tone:'brightness(.95)'},
  {name:'紅磚車庫',img:'sc-brick',w:33,x:[.04,.96],y:[0.74,0.95],cars:[[0.36,0.92],[0.66,0.86],[0.5,0.77]],crop:[.03,.03,.94,.94],tone:'brightness(.95)'},
  {name:'保時捷展間',img:'sc-porsche',w:37,x:[.04,.96],y:[0.66,0.9],cars:[[0.36,0.86],[0.66,0.79],[0.5,0.70]],crop:[.03,.03,.94,.94],tone:'brightness(.95)'},
  {name:'ADVAN 停車場',img:'sc-advanlot',w:37,x:[.04,.96],y:[0.66,0.91],cars:[[0.36,0.87],[0.66,0.80],[0.5,0.70]],crop:[.03,.03,.94,.94],tone:'brightness(.95)'},
@@ -531,10 +547,17 @@ setScene(SCENES.find(v=>v.img===(saved&&saved.sc))||SCENES[0]);
 update();
 // 從人偶頁按「放進場景」過來
 const want=new URLSearchParams(location.search).get('add');
-if(want&&fig(want)){$('intro').hidden=true;drop(want);history.replaceState(null,'','play.html?v=7')}
+if(want&&fig(want)){$('intro').hidden=true;drop(want);history.replaceState(null,'','play.html?v=9')}
 // iPhone 會忽略 viewport 的縮放限制，雙指和連點要另外擋
-['gesturestart','gesturechange','dblclick'].forEach(t=>document.addEventListener(t,e=>e.preventDefault(),{passive:false}));
-document.addEventListener('touchmove',e=>{if(e.touches.length>1)e.preventDefault()},{passive:false});
+const vv=window.visualViewport,zoomed=()=>!!vv&&vv.scale>1.02;
+['gesturestart','gesturechange','dblclick'].forEach(t=>document.addEventListener(t,e=>{if(!zoomed())e.preventDefault()},{passive:false}));
+document.addEventListener('touchmove',e=>{if(e.touches.length>1&&!zoomed())e.preventDefault()},{passive:false});
+// 萬一畫面還是被放大，出現一顆按鈕：重開頁面回到原本大小，擺好的東西會留著
+const unzoom=$('unzoom');
+function fitUnzoom(){const z=zoomed();document.documentElement.classList.toggle('pz',z);unzoom.hidden=!z;if(z)Object.assign(unzoom.style,{left:vv.offsetLeft+vv.width/2+'px',top:vv.offsetTop+vv.height*.42+'px',scale:String(1/vv.scale)})}
+if(vv){vv.addEventListener('resize',fitUnzoom);vv.addEventListener('scroll',fitUnzoom)}
+unzoom.onclick=()=>{save();try{sessionStorage.setItem('skipIntro','1')}catch(e){}location.replace(location.pathname+'?v=9&r='+Date.now())};
+try{if(sessionStorage.getItem('skipIntro')){sessionStorage.removeItem('skipIntro');intro.hidden=true}}catch(e){}
 </script>
 </body>
 </html>
