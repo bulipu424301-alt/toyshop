@@ -69,6 +69,10 @@ header a{padding:8px 0}
 .eu div{flex-direction:row;justify-content:flex-start;aspect-ratio:4.2;overflow:hidden}
 .eu i{align-self:stretch;width:11cqw;background:#1546a0;margin-right:3cqw;flex:none}
 .eu b{font-size:17cqw}
+#stage{touch-action:pan-y;user-select:none;-webkit-user-select:none}
+#stage img{-webkit-user-drag:none;pointer-events:none}
+#hint{position:absolute;left:0;right:0;bottom:66px;z-index:2;text-align:center;font-size:11px;letter-spacing:.2em;color:var(--dim);pointer-events:none}
+#hint[hidden],#view[hidden]{display:none}
 #view{position:absolute;right:14px;top:52px;z-index:2;font-size:12px;letter-spacing:.16em;padding:9px 16px;border-radius:30px;background:rgba(255,255,255,.1)}
 #now{position:absolute;left:16px;bottom:12px;z-index:2;font-size:12px;color:var(--dim);letter-spacing:.14em;right:16px}
 #now b{display:block;color:var(--txt);font-size:17px;font-weight:600;margin-bottom:2px}
@@ -120,6 +124,7 @@ dialog h2{font-size:26px;margin-bottom:12px}
   <div id="stage">
     <div id="word"></div>
     <div id="cam"><div id="rig"><img id="body" alt=""></div></div>
+    <p id="hint">‹ 左右滑動轉車 ›</p>
     <p id="now"></p>
     <button id="view"></button>
     <button id="uv"></button>
@@ -223,12 +228,22 @@ const carName=()=>CARS.find(c=>c[0]===S.car)[1];
 const rear=()=>tab==='plate';
 const img=$('body'),rig=$('rig'),cam=$('cam');
 
+// 能 360 度轉的車。每個角度的輪子是 [x, y, 直徑(相對寬), 橫向壓縮, 傾斜角]；角度 2 用 FIT 的側面值
+const TURN={gtw:{0:[],1:[[0.8557,0.6232,0.1944,0.573,8],[0.4553,0.8339,0.1924,0.621,8]],3:[[0.1164,0.6756,0.1823,0.522,-8],[0.4689,0.8339,0.2086,0.592,-10]],4:[],5:[[0.8812,0.6299,0.1924,0.495,8],[0.5470,0.8272,0.2289,0.469,6]],6:[[0.2089,0.8473,0.1786,1.000,0],[0.7735,0.8495,0.1818,1.000,0]],7:[[0.1459,0.6232,0.1944,0.531,-8],[0.5287,0.8361,0.2026,0.570,-10]]}};
+const SIDE=2;
+let ang=SIDE;
+const wheelsAt=()=>ang===SIDE?FIT[S.car].w.map(([x,y,r])=>[x,y,r*2,1,0]):TURN[S.car][ang];
+TURN.gtw&&[0,1,2,3,4,5,6,7].forEach(i=>{new Image().src=`img/spin/gtw-${i}.webp`});
+
 // 鏡頭：拉近時把指定位置移到畫面中間
 function frame(){
-  const f=FIT[S.car],on=close||peek;
+  const f=FIT[S.car],big=rear()?null:[...wheelsAt()].sort((a,b)=>b[2]-a[2])[0];
+  if(!rear()&&!big)close=false;
+  const on=close||peek;
+  $('view').hidden=!rear()&&!big;
   if(!on){cam.style.transform='';}
   else{
-    const [x,y]=rear()?f.p:f.w[0],k=rear()?2.3:2.4;
+    const [x,y]=rear()?f.p:big,k=rear()?2.3:2.4;
     cam.style.transform=`translate(${(.5-x)*cam.offsetWidth*k}px,${(.5-y)*cam.offsetHeight*k}px) scale(${k})`;
   }
   $('view').textContent=on?'看全車':rear()?'車牌特寫':'輪框特寫';
@@ -236,11 +251,11 @@ function frame(){
 function draw(anim){
   const f=FIT[S.car];
   img.onload=frame;
-  img.src=`img/spin/${S.car}-${rear()?4:2}.webp`;
+  img.src=`img/spin/${S.car}-${rear()?4:ang}.webp`;
   rig.querySelectorAll('.wh,.plate').forEach(e=>e.remove());
-  if(!rear()&&S.rim)for(const [x,y,r] of f.w){
+  if(!rear()&&S.rim)for(const [x,y,w,sx,a] of wheelsAt()){
     const d=document.createElement('div');d.className='wh'+(anim==='rim'?' spin':'');
-    d.style.cssText=`left:${x*100}%;top:${y*100}%;width:${r*200}%`;
+    d.style.cssText=`left:${x*100}%;top:${y*100}%;width:${w*100}%;transform:translate(-50%,-50%) rotate(${a}deg) scaleX(${sx})`;
     d.innerHTML=`<img src="img/rim/${S.rim}${uv&&kicar(S.rim)?.[2]?'g':''}.webp?r=5" alt="">`;
     const g=S.rim[0]==='K'&&kicar(S.rim)[2];if(g){d.style.setProperty('--g',g);d.classList.add('glow')}
     rig.append(d);
@@ -259,7 +274,7 @@ function draw(anim){
     :`<b>${carName()}</b>先挑一台車`;
   $('stage').classList.toggle('uv',uv&&!rear());$('uv').hidden=rear();
   $('uv').textContent=uv?'關紫光燈':'開紫光燈';
-  $('howto').hidden=rear();$('sheet').hidden=!(rear()&&S.plate);
+  $('howto').hidden=rear();$('hint').hidden=rear()||!TURN[S.car]||!!(close||peek);$('sheet').hidden=!(rear()&&S.plate);
   frame();
 }
 function chips(){
@@ -285,6 +300,7 @@ function chips(){
   const left=box.scrollLeft;box.replaceChildren(...list);box.scrollLeft=left;
 }
 function pick(key,v){
+  if(key==='car')ang=SIDE;
   S[key]=v;save();chips();
   clearTimeout(peek);peek=0;
   draw(key);
@@ -292,6 +308,17 @@ function pick(key,v){
 document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>{tab=b.dataset.t;close=false;clearTimeout(peek);peek=0;$('opts').scrollLeft=0;chips();draw('car')});
 $('view').onclick=()=>{const on=close||peek;clearTimeout(peek);peek=0;close=!on;frame()};
 addEventListener('resize',frame);
+// 左右滑動轉車：每滑 40px 換一個角度
+let from=null;
+$('stage').addEventListener('pointerdown',e=>{if(TURN[S.car]&&!rear()&&!e.target.closest('button'))from=e.clientX});
+addEventListener('pointermove',e=>{
+  if(from===null)return;
+  const n=Math.trunc((e.clientX-from)/40);
+  if(!n)return;
+  from+=n*40;ang=((ang-n)%8+8)%8;
+  close=false;clearTimeout(peek);peek=0;draw();
+});
+['pointerup','pointercancel'].forEach(t=>addEventListener(t,()=>from=null));
 // 購物清單：輪框依款式和尺寸分開算，台灣味車牌不管掛哪一號都是同一片
 let cart=[];
 try{cart=(JSON.parse(localStorage.getItem('ps-cart'))||[]).filter(i=>i.t==='rim'?valid(i.id):i.id==='TW'||plate(i.id))}catch(e){}
