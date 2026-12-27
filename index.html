@@ -45,25 +45,13 @@ h2{font-size:clamp(30px,8vw,56px);font-weight:700;line-height:1.25}
 .sub{color:var(--dim);margin-top:10px}
 section{padding:88px var(--pad) 0}
 
-/* 車子：往下滑，車子跟著轉 */
-#cars{height:280vh;height:280svh;padding:0;position:relative}
-.stick{position:sticky;top:0;height:100vh;height:100svh;min-height:560px;display:flex;flex-direction:column;overflow:hidden;padding:80px var(--pad) calc(20px + var(--safe));background:radial-gradient(ellipse 90% 34% at 50% 52%,#f57c1430,#0000 70%)}
-.stick .sub{margin-top:4px}
-.turn{flex:1;position:relative;touch-action:pan-y;min-height:0;cursor:grab;user-select:none}
-.turn:before{content:"";position:absolute;left:50%;top:50%;width:min(100%,620px);height:120px;translate:-50% -20px;border:1px solid #f57c1466;border-radius:50%;box-shadow:0 0 50px #f57c1433,inset 0 0 40px #f57c1422}
-.turn div{position:absolute;left:50%;top:50%;width:min(100%,560px);translate:-50% -62%}
-.turn img{display:block;margin:auto;height:auto;pointer-events:none;filter:drop-shadow(0 18px 12px #000c)}
-.name{font-size:22px;font-weight:700;text-align:center;min-height:36px}
-.bar{height:2px;background:var(--line);margin:8px auto 10px;width:120px;flex:none}
-.bar i{display:block;height:100%;background:var(--or);width:0}
-.pick{display:flex;align-items:center;justify-content:center;margin-bottom:12px}
-.pick>button{width:44px;height:44px;font-size:26px;color:var(--dim)}
-.pick span{display:flex}
-.pick span button{width:20px;height:44px;position:relative}
-.pick span button:after{content:"";position:absolute;left:6px;top:18px;width:8px;height:8px;border-radius:8px;background:#fff4;transition:.25s}
-.pick span button[aria-pressed=true]{width:34px}
-.pick span button[aria-pressed=true]:after{width:22px;background:#fff}
-.stick .wide{width:100%;margin:0 auto;flex:none}
+/* 改裝台入口 */
+#cars .show{max-width:520px;aspect-ratio:418/299;margin:18px auto 0;display:flex;align-items:center;justify-content:center;touch-action:pan-y;user-select:none;cursor:grab;background:radial-gradient(ellipse 80% 40% at 50% 70%,#f57c1430,#0000 70%)}
+#cars .show img{display:block;height:auto;pointer-events:none;filter:drop-shadow(0 18px 12px #000c)}
+#cars .hint{text-align:center;color:var(--dim);font-size:11px;letter-spacing:.2em;margin-top:2px}
+.wheels{display:flex;justify-content:center;gap:10px;max-width:420px;margin:20px auto 22px}
+.wheels img{width:calc(20% - 8px);height:auto}
+#cars .wide{margin:0 auto}
 
 /* 場景大卡片 */
 .stack{display:grid;gap:16px;margin-top:32px;grid-template-columns:repeat(auto-fill,minmax(min(100%,420px),1fr))}
@@ -123,7 +111,7 @@ dialog[open] #zoom img{animation:tour 14s 1s ease-in-out infinite}
 </nav>
 <div id="menu" hidden>
   <button id="shut" aria-label="關閉選單"><svg viewBox="0 0 24 24"><path d="M5 5l14 14M19 5L5 19"/></svg></button>
-  <a href="play.html?v=18">開始佈置</a><a href="mod.html?v=15">改裝台</a><a href="shop.html">全部商品</a><a href="#cars">車子</a><a href="#scenes">場景</a><a href="#people">人偶與擺件</a><a href="#box">收納</a><a href="#ship">出貨與售後</a><a href="https://shopee.tw/1994retro" target="_blank" rel="noopener">蝦皮賣場</a>
+  <a href="play.html?v=18">開始佈置</a><a href="mod.html?v=15">改裝台</a><a href="shop.html">全部商品</a><a href="#scenes">場景</a><a href="#people">人偶與擺件</a><a href="#box">收納</a><a href="#ship">出貨與售後</a><a href="https://shopee.tw/1994retro" target="_blank" rel="noopener">蝦皮賣場</a>
 </div>
 
 <header class="hero" id="top">
@@ -131,21 +119,18 @@ dialog[open] #zoom img{animation:tour 14s 1s ease-in-out infinite}
   <div class="bg" style="background-image:url(img/c2.jpg)" data-n="地下|停車場" data-e="UNDERGROUND|PARKING" data-s="把愛車停在燈光下"></div>
   <div class="bg" style="background-image:url(img/c1.jpg)" data-n="美式|維修車庫" data-e="AMERICAN|GARAGE" data-s="紅磚牆、工具櫃和閣樓"></div>
   <div class="bg" style="background-image:url(img/c14.jpg)" data-n="港風|街景" data-e="HONG KONG|STREET" data-s="招牌和霓虹燈"></div>
-  <div class="copy"><div class="en" id="en"><span>1:64</span><span>DIORAMA</span></div><h1><img class="zh" src="img/title/h0.png" alt="小車世界"></h1><p>場景・收納・人偶配件</p><a class="wide glass" href="play.html?v=18">開始佈置</a></div>
+  <div class="copy"><div class="en" id="en"><span>1:64</span><span>DIORAMA</span></div><h1><img class="zh" src="img/title/h0.png" alt="小車世界"></h1><p>場景・收納・人偶配件</p><a class="wide glass" href="play.html?v=18">開始佈置</a><a class="wide glass" href="mod.html?v=15" style="margin-top:10px;border:1.5px solid var(--or)">改裝台：換輪框、掛車牌</a></div>
   <a class="down" href="#cars" aria-label="往下看"><svg viewBox="0 0 24 24"><path d="M12 4v16M5 13l7 7 7-7"/></svg></a>
   <button class="pause" aria-label="暫停輪播">❚❚</button>
 </header>
 
 <section id="cars">
-  <div class="stick">
-    <h2 data-en="360° SPIN"><img class="zh" src="img/title/spin.png" alt="轉一圈看看"></h2>
-    <p class="sub">往下滑或左右拖，車子會跟著轉。</p>
-    <div class="turn"><div><img id="car" alt=""></div></div>
-    <div class="name" id="cname"></div>
-    <div class="bar"><i></i></div>
-    <div class="pick"><button id="prev" aria-label="上一台">‹</button><span id="cdots"></span><button id="next" aria-label="下一台">›</button></div>
-    <a class="wide" href="play.html?v=18">進佈置台</a>
-  </div>
+  <h2 data-en="CUSTOM GARAGE">輪框可以自己改</h2>
+  <p class="sub">左右滑看 360 度。輪框可以換，車牌可以掛。車子是展示用，我們賣的是輪框和車牌。</p>
+  <div class="show"><img id="spin" src="img/home/g-2.webp" alt="裝上桃紅米其林輪子的模型車，可左右滑動旋轉"></div>
+  <p class="hint">‹ 左右滑動轉車 ›</p>
+  <div class="wheels"><img src="img/rim/K01.webp?r=5" alt="" loading="lazy"><img src="img/rim/K09.webp?r=5" alt="" loading="lazy"><img src="img/rim/K10.webp?r=5" alt="" loading="lazy"><img src="img/rim/A02C.webp?r=5" alt="" loading="lazy"><img src="img/rim/K12.webp?r=5" alt="" loading="lazy"></div>
+  <a class="wide" href="mod.html?v=15">進改裝台</a>
 </section>
 
 <section id="scenes">
@@ -182,7 +167,6 @@ dialog[open] #zoom img{animation:tour 14s 1s ease-in-out infinite}
   </div>
 </section>
 
-<div style="padding:0 16px 12px;max-width:452px;margin:auto"><a href="mod.html?v=15" style="display:flex;justify-content:center;align-items:center;height:56px;border-radius:12px;border:1.5px solid #f57c14;font-weight:700;font-size:16px;letter-spacing:.2em">改裝台：換輪框、掛車牌</a></div>
 <div style="padding:0 16px 40px;max-width:452px;margin:auto"><a href="shop.html" style="display:flex;justify-content:center;align-items:center;height:56px;border-radius:12px;background:#f57c14;font-weight:700;font-size:16px;letter-spacing:.2em">看全部商品</a></div>
 <footer><a class="wide" href="https://shopee.tw/1994retro" target="_blank" rel="noopener">逛全部商品</a>玩具收好！小車收納｜模型收納｜模型場景<br>部分情境圖由 AI 生成，畫面為示意，款式與細節以實品為準。</footer>
 
@@ -211,27 +195,15 @@ function hero(i){n=i;bg.forEach((e,k)=>e.classList.toggle('on',k===i));$('h1').i
 pause.onclick=()=>{playing=!playing;hero(n)};
 hero(0);
 
-/* 車子轉盤 */
-const SPIN={gtr:[.64,.98,1,.94,.64,.95,1,.94],m4:[0.6,0.99,1,0.94,0.6,0.95,1,0.97],hyp:[0.61,0.96,1,0.93,0.61,0.96,1,0.96],
- gtw:[.6,.99,1,.89,.59,.91,1,.97],gtk:[.67,.99,.98,.96,.67,.96,1,.97],mini:[.59,.99,1,.99,.61,.93,1,.97],cab:[.55,.97,1,.94,.57,.97,1,.94]};
-const ids=Object.keys(SPIN),img=$('#car'),sec=$('#cars');let ci=0,drag=0,frame=-1;
-const loaded=new Set();
-function load(id){if(loaded.has(id))return;loaded.add(id);for(let k=0;k<8;k++)new Image().src=`img/spin/${id}-${k}.webp`}
-function progress(){const r=sec.getBoundingClientRect();return Math.min(1,Math.max(0,-r.top/(r.height-innerHeight||1)))}
-function paint(force){const p=progress(),id=ids[ci];$('.bar i').style.width=p*100+'%';
-  const f=((2+Math.round(p*8)+drag)%8+8)%8;if(f===frame&&!force)return;frame=f;
-  img.src=`img/spin/${id}-${f}.webp`;img.style.width=SPIN[id][f]*100+'%'}
-function pick(i){ci=(i+ids.length)%ids.length;const c=CARS.find(c=>c[0]===ids[ci]);
-  $('#cname').textContent=c?c[1]:'';img.alt=c?c[1]:'';
-  all('#cdots button').forEach((b,k)=>b.setAttribute('aria-pressed',k===ci));load(ids[ci]);paint(true)}
-ids.forEach((id,i)=>{const b=document.createElement('button');b.setAttribute('aria-label','第 '+(i+1)+' 台車');b.onclick=()=>pick(i);$('#cdots').append(b)});
-$('#prev').onclick=()=>pick(ci-1);$('#next').onclick=()=>pick(ci+1);
-let x0=null,d0=0;const turn=$('.turn');
-turn.onpointerdown=e=>{x0=e.clientX;d0=drag;turn.setPointerCapture(e.pointerId)};
-turn.onpointermove=e=>{if(x0===null)return;drag=d0-Math.round((e.clientX-x0)/34);paint()};
-turn.onpointerup=turn.onpointercancel=()=>x0=null;
-pick(0);
-new IntersectionObserver((es,o)=>{if(es[0].isIntersecting){ids.forEach(load);o.disconnect()}},{rootMargin:'600px'}).observe(sec);
+/* 改裝台展示：換好輪子的車自己轉，手指滑動時跟著手指 */
+const spin=$('#spin'),show360=$('#cars .show'),SW=[.6,.99,1,.89,.59,.91,1,.97];let ang=2,x0=null,auto=null;
+function turnTo(a){ang=((a%8)+8)%8;spin.src=`img/home/g-${ang}.webp`;spin.style.width=SW[ang]*100+'%'}
+const play=()=>{if(!still&&!auto)auto=setInterval(()=>turnTo(ang+1),900)},stop=()=>{clearInterval(auto);auto=null};
+show360.onpointerdown=e=>{stop();x0=e.clientX;show360.setPointerCapture(e.pointerId)};
+show360.onpointermove=e=>{if(x0===null)return;const n=Math.trunc((e.clientX-x0)/40);if(n){x0+=n*40;turnTo(ang-n)}};
+show360.onpointerup=show360.onpointercancel=()=>x0=null;
+turnTo(2);
+new IntersectionObserver(es=>{if(es[0].isIntersecting){for(let i=0;i<8;i++)new Image().src=`img/home/g-${i}.webp`;play()}else stop()},{threshold:.4}).observe(show360);
 
 /* 場景與收納卡片 */
 const dlg=$('#dlg'),big=$('#zoom img');
@@ -252,9 +224,8 @@ all('.rail').forEach(r=>{const d=r.nextElementSibling,s=[...r.children];s.forEac
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('see');io.unobserve(e.target)}}),{threshold:.15});
 all('.rise').forEach(e=>io.observe(e));
 
-const onScroll=()=>{$('nav').classList.toggle('solid',scrollY>40);paint()};
+const onScroll=()=>{$('nav').classList.toggle('solid',scrollY>40)};
 addEventListener('scroll',onScroll,{passive:true});
-addEventListener('resize',()=>paint(true));
 onScroll();
 </script>
 </body>
