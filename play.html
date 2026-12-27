@@ -101,9 +101,13 @@ dialog a.big{background:var(--or);color:#111}
 .tabs{display:grid;grid-template-columns:repeat(5,1fr);border-bottom:1px solid #2f3238}
 .tabs button{height:46px;color:var(--dim);border-bottom:2px solid transparent}
 .tabs button.on{color:var(--txt);border-color:var(--or);font-weight:700}
-.pill{position:absolute;left:50%;top:calc(54px + env(safe-area-inset-top));translate:-50% 0;z-index:6;display:flex;padding:0 4px}
+.chip.pill{position:absolute;left:50%;bottom:14px;translate:-50% 0;z-index:6;display:flex;gap:6px;width:min(94%,380px);height:auto;padding:6px;border-radius:20px;background:#fff;border:0;backdrop-filter:none;-webkit-backdrop-filter:none;box-shadow:0 10px 28px #000b,0 0 0 2px var(--or)}
 .pill[hidden]{display:none}
-.pill button{width:62px;height:46px;font-size:13px}
+.pill button{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;height:62px;border-radius:14px;background:#eef0f2;color:#14151a;font-size:14px;font-weight:900}
+.pill button[hidden]{display:none}
+.pill button:active{scale:.94;background:var(--or);color:#fff}
+.pill svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.pill button[data-a=del]{background:#e5372b;color:#fff}
 .holding .pill{display:none}
 .item.sel .contact{outline:2px solid var(--or)}
 .area:has(.pill:not([hidden])) .tip{display:none}
@@ -163,7 +167,6 @@ body{font-family:"Helvetica Neue","PingFang TC","Noto Sans TC",sans-serif}
 .acts button,.acts #next{height:56px;border-radius:12px;box-shadow:none;font-size:16px;font-weight:700}
 .acts button{background:#ffffff1f}
 .acts #next{background:#f57c14;color:#fff}
-.pill{padding:0 4px}
 dialog{border-radius:24px;background:#16181c}
 dialog .big{height:56px;background:#ffffff1f}
 dialog a.big{background:#f57c14;color:#fff}
@@ -194,7 +197,7 @@ dialog a.big{background:#f57c14;color:#fff}
     </div>
     <div class="chip tip" id="tip">想放哪就放哪，按住可以拖</div>
     <input type="range" id="rot" min="0" max="7" step="1" hidden aria-label="旋轉車子">
-    <div class="chip pill" id="pill" hidden><button data-a="show">展示</button><button data-a="big">放大</button><button data-a="small">縮小</button><button data-a="flip">翻面</button><button data-a="del">移除</button></div>
+    <div class="chip pill" id="pill" hidden><button data-a="show"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s4-6.5 10-6.5S22 12 22 12s-4 6.5-10 6.5S2 12 2 12zM12 9.5a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5z"/></svg><span>展示</span></button><button data-a="big"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><span>變大</span></button><button data-a="small"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/></svg><span>變小</span></button><button data-a="flip"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h14l-4-4M20 16H6l4 4"/></svg><span>翻面</span></button><button data-a="del"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M9 7V4h6v3M6.5 7l1 13h9l1-13M10 11v5M14 11v5"/></svg><span>移除</span></button></div>
     <div class="chip" id="trash">拖到這裡收起來</div>
   </div>
   <div class="dock">
@@ -526,7 +529,7 @@ setScene(SCENES.find(v=>v.img===(saved&&saved.sc))||SCENES[0]);
 update();
 // 從人偶頁按「放進場景」過來
 const want=new URLSearchParams(location.search).get('add');
-if(want&&fig(want)){$('intro').hidden=true;drop(want);history.replaceState(null,'','play.html?v=3')}
+if(want&&fig(want)){$('intro').hidden=true;drop(want);history.replaceState(null,'','play.html?v=4')}
 </script>
 </body>
 </html>
