@@ -262,7 +262,7 @@ const SPIN={gtr:[.64,.98,1,.94,.64,.95,1,.94],m4:[0.6,0.99,1,0.94,0.6,0.95,1,0.9
  gtw:[.6,.99,1,.89,.59,.91,1,.97],gtk:[.67,.99,.98,.96,.67,.96,1,.97],mini:[.59,.99,1,.99,.61,.93,1,.97],cab:[.55,.97,1,.94,.57,.97,1,.94]};  // 可轉的車：每個角度的車身寬度比例
 const frame=(id,a,e)=>`img/spin/${id}-${e?e+'-':''}${a}.webp`;
 // 有三種俯視角度的車：lv 平視、'' 略俯視、hi 深俯視。場景先挑一個，客人可以按「視角」換
-const TILT={gtr:1},TILTS=['lv','','hi'];
+const TILT={gtr:1,gtw:1,gtk:1,hyp:1,m4:1,mini:1,cab:1},TILTS=['lv','','hi'];
 const LEVEL='scene-park scene-stair scene-graffiti sc-show-blue sc-show-black sc-show-brown sc-long-white sc-t012 sc-t043 sc-t049 sc-t050 sc-t054 sc-t081a sc-t081b sc-t115 sc-t116 sc-t122 sc-t123 sc-advan sc-spoon sc-shell sc-hks sc-ug1 sc-ug2 sc-ug3 sc-wall sc-sakura sc-road'.split(' ');
 const HIGH='sc-t018c sc-t021 sc-t084 sc-t141 sc-porsche sc-advanlot sc-hkslot'.split(' ');
 const sceneTilt=()=>LEVEL.includes(sc.img)?'lv':HIGH.includes(sc.img)?'hi':'';
@@ -420,7 +420,7 @@ function add(id,x,y,{fall,flip,s:size=1,a=1,e}={}){
     it.w=isCar?car(id)[2]:fig(id)[3]*img.width/img.height;cast.src=real.src=img.src;stage.append(el);place(it);
     if(fall)setTimeout(()=>{fx('dust',it.x,it.y);tone(170,.14,'sine',.16,70);buzz(18);el.classList.remove('fall')},380);
   };
-  img.onerror=()=>{if(!img.src.includes('?r'))img.src=src(id)+'?r'};
+  img.onerror=()=>{if(!img.src.includes('?r'))img.src=(SPIN[id]?frame(id,it.a,it.e):src(id))+'?r'};
   img.src=SPIN[id]?frame(id,a,it.e):src(id);
   drag(it);
   update();return it;
@@ -706,7 +706,7 @@ setScene(SCENES.find(v=>v.img===(saved&&saved.sc))||OPEN);
 update();
 // 從人偶頁按「放進場景」過來
 const want=new URLSearchParams(location.search).get('add');
-if(want&&fig(want)){$('intro').hidden=true;if(locked(sc))setScene(OPEN);drop(want);history.replaceState(null,'','play.html?v=28')}
+if(want&&fig(want)){$('intro').hidden=true;if(locked(sc))setScene(OPEN);drop(want);history.replaceState(null,'','play.html?v=29')}
 // iPhone 會忽略 viewport 的縮放限制，雙指和連點要另外擋
 const vv=window.visualViewport,zoomed=()=>!!vv&&vv.scale>1.02;
 ['gesturestart','gesturechange','dblclick'].forEach(t=>document.addEventListener(t,e=>{if(!zoomed())e.preventDefault()},{passive:false}));
