@@ -253,7 +253,7 @@ html.pz,html.pz *{touch-action:auto!important}
 <button id="unzoom" hidden>畫面縮回原本大小</button>
 <script src="data.js"></script>
 <script src="props.js"></script>
-<script src="figs2.js?v=3"></script>
+<script src="figs2.js?v=4"></script>
 <script src="links.js?v=6"></script>
 <script>
 const $=id=>document.getElementById(id),area=$('area'),stage=$('stage'),app=$('app');
@@ -700,7 +700,7 @@ setScene(SCENES.find(v=>v.img===(saved&&saved.sc))||OPEN);
 update();
 // 從人偶頁按「放進場景」過來
 const want=new URLSearchParams(location.search).get('add');
-if(want&&fig(want)){$('intro').hidden=true;if(locked(sc))setScene(OPEN);drop(want);history.replaceState(null,'','play.html?v=26')}
+if(want&&fig(want)){$('intro').hidden=true;if(locked(sc))setScene(OPEN);drop(want);history.replaceState(null,'','play.html?v=27')}
 // iPhone 會忽略 viewport 的縮放限制，雙指和連點要另外擋
 const vv=window.visualViewport,zoomed=()=>!!vv&&vv.scale>1.02;
 ['gesturestart','gesturechange','dblclick'].forEach(t=>document.addEventListener(t,e=>{if(!zoomed())e.preventDefault()},{passive:false}));
