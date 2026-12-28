@@ -217,7 +217,7 @@ html.pz,html.pz *{touch-action:auto!important}
     </div>
     <div class="chip tip" id="tip">想放哪就放哪，按住可以拖</div>
     <input type="range" id="rot" min="0" max="7" step="1" hidden aria-label="旋轉車子">
-    <div class="chip pill" id="pill" hidden><button data-a="show"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s4-6.5 10-6.5S22 12 22 12s-4 6.5-10 6.5S2 12 2 12zM12 9.5a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5z"/></svg></i><span>展示</span></button><button data-a="big"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></i><span>變大</span></button><button data-a="small"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/></svg></i><span>變小</span></button><button data-a="flip"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h14l-4-4M20 16H6l4 4"/></svg></i><span>翻面</span></button><button data-a="del"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M9 7V4h6v3M6.5 7l1 13h9l1-13M10 11v5M14 11v5"/></svg></i><span>移除</span></button></div>
+    <div class="chip pill" id="pill" hidden><button data-a="show"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s4-6.5 10-6.5S22 12 22 12s-4 6.5-10 6.5S2 12 2 12zM12 9.5a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5z"/></svg></i><span>展示</span></button><button data-a="big"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></i><span>變大</span></button><button data-a="small"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/></svg></i><span>變小</span></button><button data-a="tilt"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19h16M7 15l5-9 5 9M12 6v13"/></svg></i><span>視角</span></button><button data-a="flip"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h14l-4-4M20 16H6l4 4"/></svg></i><span>翻面</span></button><button data-a="del"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M9 7V4h6v3M6.5 7l1 13h9l1-13M10 11v5M14 11v5"/></svg></i><span>移除</span></button></div>
     <div class="chip" id="trash">拖到這裡收起來</div>
   </div>
   <div class="dock">
@@ -260,7 +260,12 @@ const $=id=>document.getElementById(id),area=$('area'),stage=$('stage'),app=$('a
 const fig=id=>FIGS.find(f=>f[0]===id),car=id=>CARS.find(c=>c[0]===id);
 const SPIN={gtr:[.64,.98,1,.94,.64,.95,1,.94],m4:[0.6,0.99,1,0.94,0.6,0.95,1,0.97],hyp:[0.61,0.96,1,0.93,0.61,0.96,1,0.96],
  gtw:[.6,.99,1,.89,.59,.91,1,.97],gtk:[.67,.99,.98,.96,.67,.96,1,.97],mini:[.59,.99,1,.99,.61,.93,1,.97],cab:[.55,.97,1,.94,.57,.97,1,.94]};  // 可轉的車：每個角度的車身寬度比例
-const frame=(id,a)=>`img/spin/${id}-${a}.webp`;
+const frame=(id,a,e)=>`img/spin/${id}-${e?e+'-':''}${a}.webp`;
+// 有三種俯視角度的車：lv 平視、'' 略俯視、hi 深俯視。場景先挑一個，客人可以按「視角」換
+const TILT={gtr:1},TILTS=['lv','','hi'];
+const LEVEL='scene-park scene-stair scene-graffiti sc-show-blue sc-show-black sc-show-brown sc-long-white sc-t012 sc-t043 sc-t049 sc-t050 sc-t054 sc-t081a sc-t081b sc-t115 sc-t116 sc-t122 sc-t123 sc-advan sc-spoon sc-shell sc-hks sc-ug1 sc-ug2 sc-ug3 sc-wall sc-sakura sc-road'.split(' ');
+const HIGH='sc-t018c sc-t021 sc-t084 sc-t141 sc-porsche sc-advanlot sc-hkslot'.split(' ');
+const sceneTilt=()=>LEVEL.includes(sc.img)?'lv':HIGH.includes(sc.img)?'hi':'';
 Object.keys(SPIN).forEach(id=>SPIN[id].forEach((_,a)=>new Image().src=frame(id,a)));
 const src=id=>SPIN[id]?frame(id,1):car(id)?`img/car/${id}.webp`:`img/fig/${id}.webp`;
 const SCENES=[
@@ -352,7 +357,7 @@ const clamp=(v,[a,b])=>Math.min(b,Math.max(a,v));
 let items=[],pan=0,soundOn=true,audio,step=0,cat=0,drops=0;
 // 每個場景各自記住擺法
 let rooms={};
-const save=()=>{if(!locked(sc))rooms[sc.img]=items.map(({id,x,y,flip,s,a})=>({id,x,y,flip,s,a}));try{localStorage.setItem('ps-home',JSON.stringify({sc:sc.img,rooms}))}catch(e){}};
+const save=()=>{if(!locked(sc))rooms[sc.img]=items.map(({id,x,y,flip,s,a,e})=>({id,x,y,flip,s,a,e}));try{localStorage.setItem('ps-home',JSON.stringify({sc:sc.img,rooms}))}catch(e){}};
 function tone(f,len=.15,type='triangle',vol=.08,to=f*1.5){
   if(!soundOn)return;
   try{
@@ -403,8 +408,8 @@ function place(it){
   const depth=.75+(it.y-.35)*.55,w=it.w/sc.w*depth*(it.s||1);
   Object.assign(it.el.style,{left:(it.x-w/2)*100+'%',top:it.y*100+'%',width:w*100+'%',zIndex:2+Math.round(it.y*100)});
 }
-function add(id,x,y,{fall,flip,s:size=1,a=1}={}){
-  const isCar=!!car(id),it={id,x,y,flip,s:size,a},img=new Image();
+function add(id,x,y,{fall,flip,s:size=1,a=1,e}={}){
+  const isCar=!!car(id),it={id,x,y,flip,s:size,a,e:TILT[id]?e??sceneTilt():''},img=new Image();
   items.push(it);
   const el=it.el=document.createElement('div');el.className='item'+(isCar?' car':isProp(id)?' prop':'')+(flip?' flip':'')+(fall?' fall':'');
   el.innerHTML=`<div class="contact"></div><canvas class="ground"></canvas><div class="body"><img class="cast" alt=""><img class="real" alt=""></div>`;
@@ -416,7 +421,7 @@ function add(id,x,y,{fall,flip,s:size=1,a=1}={}){
     if(fall)setTimeout(()=>{fx('dust',it.x,it.y);tone(170,.14,'sine',.16,70);buzz(18);el.classList.remove('fall')},380);
   };
   img.onerror=()=>{if(!img.src.includes('?r'))img.src=src(id)+'?r'};
-  img.src=SPIN[id]?frame(id,a):src(id);
+  img.src=SPIN[id]?frame(id,a,it.e):src(id);
   drag(it);
   update();return it;
 }
@@ -468,11 +473,11 @@ function card({img,text,cls='',on,badge,tap}){
 let sel=null;
 function turn(it,a){
   it.a=(a+8)%8;it.flip=false;it.el.classList.remove('flip');
-  it.el.querySelectorAll('img').forEach(m=>{m.onload=null;m.src=frame(it.id,it.a)});
+  it.el.querySelectorAll('img').forEach(m=>{m.onload=null;m.src=frame(it.id,it.a,it.e)});
   const c=it.el.querySelector('.contact'),w=SPIN[it.id][it.a]*.96;c.style.width=w*100+'%';c.style.left=(1-w)*50+'%';
   if(sel===it)$('rot').value=it.a;save();
 }
-function select(it){sel=it;const spin=!!(it&&SPIN[it.id]);$('rot').hidden=!spin;if(spin)$('rot').value=it.a;document.querySelector('[data-a=flip]').hidden=spin;document.querySelector('[data-a=show]').hidden=!spin;items.forEach(i=>i.el.classList.toggle('sel',i===it));$('pill').hidden=!it}
+function select(it){sel=it;const spin=!!(it&&SPIN[it.id]);$('rot').hidden=!spin;if(spin)$('rot').value=it.a;document.querySelector('[data-a=flip]').hidden=spin;document.querySelector('[data-a=show]').hidden=!spin;document.querySelector('[data-a=tilt]').hidden=!(it&&TILT[it.id]);items.forEach(i=>i.el.classList.toggle('sel',i===it));$('pill').hidden=!it}
 function remove(it){if(sel===it)select(null);clearTimeout(it.timer);it.el.remove();items=items.filter(i=>i!==it);tone(400,.2,'sine',.1,120)}
 function update(){
   [...$('tabs').children].forEach((t,i)=>t.className=i===step?'on':'');
@@ -510,7 +515,7 @@ function setScene(next){
   sc=next;
   $('bg').style.backgroundImage=$('blur').style.backgroundImage=`url(img/${sc.img}.jpg)`;
   stage.style.setProperty('--tone',sc.tone);sc.cartone?stage.style.setProperty('--cartone',sc.cartone):stage.style.removeProperty('--cartone');stage.classList.toggle('fit',!!sc.fit||sc.img.startsWith('sc-'));setView(1,0,0);
-  if(moving&&!locked(sc))(rooms[sc.img]||[]).filter(i=>fig(i.id)||car(i.id)).forEach(i=>add(i.id,i.x,i.y,{flip:!SPIN[i.id]&&i.flip,s:i.s,a:i.a}));
+  if(moving&&!locked(sc))(rooms[sc.img]||[]).filter(i=>fig(i.id)||car(i.id)).forEach(i=>add(i.id,i.x,i.y,{flip:!SPIN[i.id]&&i.flip,s:i.s,a:i.a,e:i.e}));
   setPan(0);tone(520,.15);update();
 }
 ['pointerup','pointercancel'].forEach(t=>addEventListener(t,()=>setTimeout(()=>app.classList.remove('holding'))));
@@ -620,6 +625,7 @@ document.querySelectorAll('[data-a]').forEach(b=>b.onclick=()=>{
   const a=b.dataset.a;if(!sel)return;
   if(a==='show')return openShow(sel.id,sel.a);
   if(a==='del'){remove(sel);return update()}
+  if(a==='tilt'){const it=sel;it.e=TILTS[(TILTS.indexOf(it.e)+1)%3];turn(it,it.a);tone(700,.06);return fx('say',it.x,it.y-it.el.querySelector('.real').offsetHeight/stage.offsetHeight-.015,it.e==='lv'?'平視':it.e==='hi'?'深俯視':'略俯視')}
   if(a==='big')sel.s=Math.min(2.5,sel.s*1.15);
   if(a==='small')sel.s=Math.max(.4,sel.s/1.15);
   if(a==='flip'){sel.flip=!sel.flip;sel.el.classList.toggle('flip',sel.flip)}
@@ -700,7 +706,7 @@ setScene(SCENES.find(v=>v.img===(saved&&saved.sc))||OPEN);
 update();
 // 從人偶頁按「放進場景」過來
 const want=new URLSearchParams(location.search).get('add');
-if(want&&fig(want)){$('intro').hidden=true;if(locked(sc))setScene(OPEN);drop(want);history.replaceState(null,'','play.html?v=27')}
+if(want&&fig(want)){$('intro').hidden=true;if(locked(sc))setScene(OPEN);drop(want);history.replaceState(null,'','play.html?v=28')}
 // iPhone 會忽略 viewport 的縮放限制，雙指和連點要另外擋
 const vv=window.visualViewport,zoomed=()=>!!vv&&vv.scale>1.02;
 ['gesturestart','gesturechange','dblclick'].forEach(t=>document.addEventListener(t,e=>{if(!zoomed())e.preventDefault()},{passive:false}));
